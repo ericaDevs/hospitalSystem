@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services — KwaVonza Hospital</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-navy': '#0A2540',
+                        'royal-blue': '#1D4ED8',
+                        'cerulean-blue': '#2563EB',
+                        'sky-blue': '#60A5FA',
+                        'ice-blue': '#EFF6FF',
+                        'ice-blue-border': '#DBEAFE',
+                        'pale-blue': '#93C5FD',
+                        'primary': '#1D4ED8',
+                        'on-primary': '#FFFFFF',
+                        'primary-hover': '#2563EB',
+                        'primary-container': '#DBEAFE',
+                        'on-primary-container': '#0A2540',
+                        'secondary': '#0A2540',
+                        'on-secondary': '#FFFFFF',
+                        'surface': '#FFFFFF',
+                        'on-surface': '#0A2540',
+                        'on-surface-variant': '#334E68',
+                        'surface-container-low': '#EFF6FF',
+                        'surface-container': '#DBEAFE',
+                        'background': '#FFFFFF',
+                        'on-background': '#0A2540',
+                        'outline': '#DBEAFE',
+                        'outline-strong': '#93C5FD',
+                        'outline-navy': '#0A2540',
+                        'alert-surface': '#EFF6FF',
+                        'on-alert-surface': '#0A2540',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'control': '8px',
+                        'card': '12px',
+                        'lg': '16px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '64px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Montserrat"', 'sans-serif'],
+                        'headline': ['"Montserrat"', 'sans-serif'],
+                        'title': ['"Montserrat"', 'sans-serif'],
+                        'body': ['"Montserrat"', 'sans-serif'],
+                        'label': ['"Montserrat"', 'sans-serif'],
+                    },
+                    fontSize: {
+                        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg-mobile': ['26px', { lineHeight: '34px', fontWeight: '700' }],
+                        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+                        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+                        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+                        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+                        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '200ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col"
+    data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (Identical Shell) -->
+    <header class="bg-surface border-b border-outline sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="../kwavonza-home/Home.html"
+                class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue rounded-control">
+                <div
+                    class="w-10 h-10 rounded-control bg-royal-blue text-on-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="heart-pulse" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-headline text-headline-sm text-deep-navy leading-none"
+                        data-design-text-token="headline-sm">KwaVonza</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Medical Center</span>
+                </div>
+            </a>
+
+            <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
+                <a href="../kwavonza-home/Home.html"
+                    class="font-label text-label-lg text-deep-navy hover:text-cerulean-blue transition-colors duration-state-change py-1"
+                    data-design-text-token="label-lg">Home</a>
+                <a href="../kwavonza-services/Services.html"
+                    class="font-label text-label-lg text-royal-blue border-b-2 border-royal-blue py-1"
+                    data-design-text-token="label-lg">Services</a>
+                <a href="../kwavonza-contacts/Contacts.html"
+                    class="font-label text-label-lg text-deep-navy hover:text-cerulean-blue transition-colors duration-state-change py-1"
+                    data-design-text-token="label-lg">Contacts</a>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-3">
+                <a href="../kwavonza-login/Login.html" data-component-id="button-secondary" data-component-type="button"
+                    data-component-variant="secondary"
+                    class="inline-flex items-center justify-center gap-2 bg-surface hover:bg-ice-blue text-royal-blue border border-royal-blue font-label px-4 py-2 rounded-control transition-colors duration-state-change">
+                    <i data-lucide="log-in" class="w-4 h-4" aria-hidden="true"></i>
+                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Login</span>
+                </a>
+                <a href="../kwavonza-register/Register.html" data-component-id="button-primary"
+                    data-component-type="button" data-component-variant="primary"
+                    class="inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label px-4 py-2 rounded-control transition-colors duration-state-change">
+                    <i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i>
+                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Register</span>
+                </a>
+            </div>
+
+            <button id="mobile-menu-open" type="button" aria-label="Open navigation menu" aria-expanded="false"
+                class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-control border border-outline text-deep-navy hover:bg-ice-blue">
+                <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div id="mobile-drawer" hidden class="md:hidden border-t border-outline bg-surface px-4 py-5">
+            <div class="flex items-center justify-between mb-4">
+                <span class="font-title text-title-md text-deep-navy">Navigation</span>
+                <button id="mobile-menu-close" type="button" aria-label="Close navigation menu"
+                    class="inline-flex items-center justify-center w-9 h-9 rounded-control border border-outline text-deep-navy hover:bg-ice-blue">
+                    <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+                </button>
+            </div>
+            <nav aria-label="Mobile navigation" class="flex flex-col gap-3 mb-5">
+                <a href="../kwavonza-home/Home.html"
+                    class="font-label text-label-lg text-deep-navy hover:bg-ice-blue px-3 py-2 rounded-control">Home</a>
+                <a href="../kwavonza-services/Services.html"
+                    class="font-label text-label-lg text-royal-blue bg-ice-blue px-3 py-2 rounded-control">Services</a>
+                <a href="../kwavonza-contacts/Contacts.html"
+                    class="font-label text-label-lg text-deep-navy hover:bg-ice-blue px-3 py-2 rounded-control">Contacts</a>
+            </nav>
+            <div class="grid grid-cols-2 gap-3 pt-3 border-t border-outline">
+                <a href="../kwavonza-login/Login.html"
+                    class="inline-flex items-center justify-center gap-2 border border-royal-blue text-royal-blue font-label text-label-lg py-2.5 rounded-control">Login</a>
+                <a href="../kwavonza-register/Register.html"
+                    class="inline-flex items-center justify-center gap-2 bg-royal-blue text-on-primary font-label text-label-lg py-2.5 rounded-control">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <!-- Page Header with Medical Banner Image -->
+        <section class="relative bg-deep-navy text-on-secondary overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFTxILzcGI7973G-Vb42YMprq6ECcvnlirioe4onkXs-RB6zd6WkKMR0vBoGt-z3NjRiDxTEJBggONddvGiLnYe3NU7dNppNeZCeh5zY6zgdgrR9IDr2Y3_BOc2I_w3Cs0-6ENwHgAXXb0Gej6HMZdouthOCD18MTFVc0xy8i3pSwJto8ztQcTsxbv53WF7eP_46s45tinL0eX7x4NpkVABxD3hqGRPqfLRttdOlVquVdWxOse9a-bH6QPTdiDrRAQ1Ejg"
+                alt="KwaVonza Hospital campus" class="absolute inset-0 w-full h-full object-cover opacity-30">
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="max-w-2xl flex flex-col gap-4">
+                    <span
+                        class="inline-flex items-center gap-2 self-start bg-royal-blue text-on-primary px-3 py-1 rounded-full font-label text-label-sm">
+                        <i data-lucide="stethoscope" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span>Clinical Departments</span>
+                    </span>
+                    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary"
+                        data-design-text-token="display-lg">Medical Services &amp; Specialties</h1>
+                    <p class="font-body text-body-lg text-pale-blue">Explore our accredited hospital departments and
+                        book an appointment directly with a specialist.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filter Bar -->
+        <section class="bg-ice-blue border-b border-outline py-6">
+            <div
+                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+                <div class="relative flex-1 max-w-md">
+                    <i data-lucide="search"
+                        class="w-4 h-4 text-royal-blue absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                        aria-hidden="true"></i>
+                    <input id="service-search" type="search" placeholder="Search services or departments..."
+                        class="w-full rounded-control border border-outline-strong bg-surface pl-10 pr-4 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
+                </div>
+                <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by department">
+                    <button type="button" data-filter="all"
+                        class="filter-pill px-3.5 py-2 rounded-control font-label text-label-md bg-royal-blue text-on-primary transition-colors duration-state-change">All
+                        Departments</button>
+                    <button type="button" data-filter="specialty"
+                        class="filter-pill px-3.5 py-2 rounded-control font-label text-label-md bg-surface text-deep-navy border border-outline-strong hover:bg-primary-container transition-colors duration-state-change">Specialty
+                        Care</button>
+                    <button type="button" data-filter="diagnostics"
+                        class="filter-pill px-3.5 py-2 rounded-control font-label text-label-md bg-surface text-deep-navy border border-outline-strong hover:bg-primary-container transition-colors duration-state-change">Diagnostics</button>
+                    <button type="button" data-filter="urgent"
+                        class="filter-pill px-3.5 py-2 rounded-control font-label text-label-md bg-surface text-deep-navy border border-outline-strong hover:bg-primary-container transition-colors duration-state-change">Urgent
+                        &amp; Primary</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3-Column Service Cards Grid -->
+        <section class="py-12 lg:py-16 bg-surface">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+
+                    <!-- 1. Cardiology -->
+                    <article data-category="specialty" data-keywords="cardiology heart ecg vascular"
+                        data-component-id="card-action" data-component-type="card" data-component-variant="action"
+                        class="service-card bg-surface border border-outline rounded-card overflow-hidden shadow-sm flex flex-col h-full">
+                        <div class="relative h-48 bg-ice-blue overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxNoUc8uq_GhrxQDGBMEWUFKZqmDI2FT2A375dG0I-YTSiUqF-fsSkQwX5WA26v7rpiB2I0K7difbz60-fRnkBZbIUHEs-uTHFWx5RLJp5ebi7RqXJvFYff9Iz0KGYR0ASyfnxnG6Nb3REU7160tlASnc5WoKqGYDDfbfUwK9O_cmnBvK6vV2ULSJ9pCn5OLWpBPCarrvLkKq1QykI3LDVNKvd2W-T0J_4X_a4o1A1s2QiOw_8K7giv80t4as"
+                                alt="Cardiology department ECG consultation" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-deep-navy/15"></div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1 gap-4">
+                            <header class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-control bg-ice-blue border border-outline flex items-center justify-center text-royal-blue shrink-0">
+                                    <i data-lucide="heart-pulse" class="w-5 h-5" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h2 class="font-title text-title-md text-deep-navy"
+                                        data-design-text-token="title-md">Cardiology</h2>
+                                    <p class="font-body text-body-sm text-on-surface-variant">Heart &amp; Vascular Care
+                                    </p>
+                                </div>
+                            </header>
+                            <p class="font-body text-body-md text-on-surface-variant flex-1">Comprehensive ECG
+                                diagnostics, echocardiography, and hypertension management with senior cardiologists.
+                            </p>
+                            <footer class="pt-2">
+                                <a href="../kwavonza-patient-dashboard/PatientDashboard.html"
+                                    class="w-full inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label px-4 py-2.5 rounded-control transition-colors duration-state-change">
+                                    <i data-lucide="calendar" class="w-4 h-4" aria-hidden="true"></i>
+                                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Book
+                                        Service</span>
+                                </a>
+                            </footer>
+                        </div>
+                    </article>
+
+                    <!-- 2. Pediatrics -->
+                    <article data-category="specialty" data-keywords="pediatrics child baby immunization family"
+                        data-component-id="card-action" data-component-type="card" data-component-variant="action"
+                        class="service-card bg-surface border border-outline rounded-card overflow-hidden shadow-sm flex flex-col h-full">
+                        <div class="relative h-48 bg-ice-blue overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7-4yv0GQPg7tSFJ1BUJiO3RnZRl6JTSf54AnLg-pOW6p9baKzfDflv6T2F1472L_XvBkft1GaHNY6TsMBhB3bykYwUWC1ZGg2Z-kHnpYvg8amotFfcM-rZcUmebGGQIq9SzWTKtOhyYt7wthK5PFlPF6L6F4NIcoXcGkrb4xpbPq3kkuND3i9bMn4isFuK60iRLrQC71aRAjmoSmKHV2_U9RmmX-EXOke9D7ra80rX6IhKBUljsLKNoUDZms"
+                                alt="Pediatrician consulting with child and parent" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-deep-navy/15"></div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1 gap-4">
+                            <header class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-control bg-ice-blue border border-outline flex items-center justify-center text-royal-blue shrink-0">
+                                    <i data-lucide="baby" class="w-5 h-5" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h2 class="font-title text-title-md text-deep-navy"
+                                        data-design-text-token="title-md">Pediatrics</h2>
+                                    <p class="font-body text-body-sm text-on-surface-variant">Infant &amp; Child Health
+                                    </p>
+                                </div>
+                            </header>
+                            <p class="font-body text-body-md text-on-surface-variant flex-1">Routine childhood
+                                immunizations, developmental screenings, and dedicated inpatient pediatric wards.</p>
+                            <footer class="pt-2">
+                                <a href="../kwavonza-patient-dashboard/PatientDashboard.html"
+                                    class="w-full inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label px-4 py-2.5 rounded-control transition-colors duration-state-change">
+                                    <i data-lucide="calendar" class="w-4 h-4" aria-hidden="true"></i>
+                                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Book
+                                        Service</span>
+                                </a>
+                            </footer>
+                        </div>
+                    </article>
+
+                    <!-- 3. Diagnostics & Lab -->
+                    <article data-category="diagnostics"
+                        data-keywords="diagnostics lab laboratory blood microscope pathology"
+                        data-component-id="card-action" data-component-type="card" data-component-variant="action"
+                        class="service-card bg-surface border border-outline rounded-card overflow-hidden shadow-sm flex flex-col h-full">
+                        <div class="relative h-48 bg-ice-blue overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRpqjQ55Lp1BthvLOdUz0DL0KoIBT93PDpN_MnajFadVFFJqL0P7yrDmtFZiINcFOrjjHKqwUEdLgtuKjczZ-wWN3jATlnHmhtJfaHuPwfmtudmem4gF_AYe_qWGQDvGfJKXk4n0bnGjCR7ovqUK6QRNeR0ra_mxJZ8mjZO-ZWoHs4fiqKuIWmRu5K9oYXMvLXFS2R8S9xcXLc4kb2ueh8DmZg1lgQlLXO7Ij3rfb7W6brZlX9_y_ippqxPKUfyu64"
+                                alt="KwaVonza clinical diagnostics laboratory" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-deep-navy/15"></div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1 gap-4">
+                            <header class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-control bg-ice-blue border border-outline flex items-center justify-center text-royal-blue shrink-0">
+                                    <i data-lucide="microscope" class="w-5 h-5" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h2 class="font-title text-title-md text-deep-navy"
+                                        data-design-text-token="title-md">Diagnostics &amp; Lab</h2>
+                                    <p class="font-body text-body-sm text-on-surface-variant">Pathology &amp; Imaging
+                                    </p>
+                                </div>
+                            </header>
+                            <p class="font-body text-body-md text-on-surface-variant flex-1">Automated hematology,
+                                microbiology panels, and digital X-ray imaging with same-day portal results.</p>
+                            <footer class="pt-2">
+                                <a href="../kwavonza-patient-dashboard/PatientDashboard.html"
+                                    class="w-full inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label px-4 py-2.5 rounded-control transition-colors duration-state-change">
+                                    <i data-lucide="calendar" class="w-4 h-4" aria-hidden="true"></i>
+                                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Book
+                                        Service</span>
+                                </a>
+                            </footer>
+                        </div>
+                    </article>
+
+                    <!-- 4. Orthopedics -->
+                    <article data-category="specialty"
+                        data-keywords="orthopedics bone joint xray fracture physiotherapy"
+                        data-component-id="card-action" data-component-type="card" data-component-variant="action"
+                        class="service-card bg-surface border border-outline rounded-card overflow-hidden shadow-sm flex flex-col h-full">
+                        <div class="relative h-48 bg-ice-blue overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQo81Mlk8ReDw2s4f4R6pTc_Xo77rABcxK1WrVSO3NJQIfwqL0OIMKo1XFIFAYMCJ8A81VFiuEtkZTuXsr1wua1lXmOwOCCZR7ASlmNeFTcAJ8XsoKPFpqILcbGRekKCDoJ1sU4i8Qfk1Sn80BPdCZs71sn0ITFqj_xwidKcBGYPS7B0_rpSMnYfilGqp_uhitlNJlbL4w99MlVmAkBVEPp1-nXNiqv_KixRx7nHJ6BbHPWGFzM_6uLC9CCGcQ"
+                                alt="Orthopedic specialist reviewing digital X-ray" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-deep-navy/15"></div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1 gap-4">
+                            <header class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-control bg-ice-blue border border-outline flex items-center justify-center text-royal-blue shrink-0">
+                                    <i data-lucide="bone" class="w-5 h-5" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h2 class="font-title text-title-md text-deep-navy"
+                                        data-design-text-token="title-md">Orthopedics</h2>
+                                    <p class="font-body text-body-sm text-on-surface-variant">Bone, Joint &amp; Rehab
+                                    </p>
+                                </div>
+                            </header>
+                            <p class="font-body text-body-md text-on-surface-variant flex-1">Fracture stabilization,
+                                joint care, sports injury recovery, and guided physical rehabilitation.</p>
+                            <footer class="pt-2">
+                                <a href="../kwavonza-patient-dashboard/PatientDashboard.html"
+                                    class="w-full inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label px-4 py-2.5 rounded-control transition-colors duration-state-change">
+                                    <i data-lucide="calendar" class="w-4 h-4" aria-hidden="true"></i>
+                                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Book
+                                        Service</span>
+                                </a>
+                            </footer>
+                        </div>
+                    </article>
+
+                    <!-- 5. Emergency Care -->
+                    <article data-category="urgent" data-keywords="emergency trauma urgent 24/7 ambulance triage"
+                        data-component-id="card-action" data-component-type="card" data-component-variant="action"
+                        class="service-card bg-surface border border-outline rounded-card overflow-hidden shadow-sm flex flex-col h-full">
+                        <div class="relative h-48 bg-ice-blue overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_Hw2zpS3jBT2etEmGOAdfDm6LobloFfAjEcCcwfDqWEjvK5mcvyUUFxqFvM9mVrUDyP_FiqqCx30RILpKHwjjo4_mHmzRsD_P60D2M5kKkoHM5llE8d7Ykhl9wgCIiBuwQN8yIrMU1rmUumv0nyM506Cgb_jsDZfENGRf7kliGV-z3i5eWonNQVVDFVxACeKQyijsC53gf-2LdBFcgMTbo7B1cgdib90QB1gZ4qzrtfoBH5ha2hRpbClTqI2WPoDN"
+                                alt="Modern emergency care bay at KwaVonza" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-deep-navy/15"></div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1 gap-4">
+                            <header class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-control bg-ice-blue border border-outline flex items-center justify-center text-royal-blue shrink-0">
+                                    <i data-lucide="siren" class="w-5 h-5" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h2 class="font-title text-title-md text-deep-navy"
+                                        data-design-text-token="title-md">Emergency Care</h2>
+                                    <p class="font-body text-body-sm text-on-surface-variant">24/7 Trauma &amp; Triage
+                                    </p>
+                                </div>
+                            </header>
+                            <p class="font-body text-body-md text-on-surface-variant flex-1">Rapid emergency
+                                stabilization, ambulance dispatch, and round-the-clock acute medical response.</p>
+                            <footer class="pt-2">
+                                <a href="../kwavonza-patient-dashboard/PatientDashboard.html"
+                                    class="w-full inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label px-4 py-2.5 rounded-control transition-colors duration-state-change">
+                                    <i data-lucide="calendar" class="w-4 h-4" aria-hidden="true"></i>
+                                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Book
+                                        Service</span>
+                                </a>
+                            </footer>
+                        </div>
+                    </article>
+
+                    <!-- 6. General Consultation -->
+                    <article data-category="urgent" data-keywords="general consultation primary care checkup doctor"
+                        data-component-id="card-action" data-component-type="card" data-component-variant="action"
+                        class="service-card bg-surface border border-outline rounded-card overflow-hidden shadow-sm flex flex-col h-full">
+                        <div class="relative h-48 bg-ice-blue overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCm-LiZdUlG1ek9wiT8rve0j_3WYFTBjZA9iGJmvHBlgBl-p8t1IeJi8h1MuZdBHctqPdXuc4QKb43B8PVKG5cdBjfZNU1KxUwqEa_4qPZy5FYrkIdZ-_mjNtmkwsUCH3yqfHfgUhInV6Py4we630uhW9iHxz30qUwgX5kFtJIUMHQ8C9H1YYyHHCq3cWgEFqHM3XajyhXNT_lctxhPAC8ePxKmI2vb6z0yXI8xTmUUCI8X2UDb-2DYxklbsqmfwFwEMXBQ33bR"
+                                alt="Physician consulting with patient" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-deep-navy/15"></div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1 gap-4">
+                            <header class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-control bg-ice-blue border border-outline flex items-center justify-center text-royal-blue shrink-0">
+                                    <i data-lucide="stethoscope" class="w-5 h-5" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h2 class="font-title text-title-md text-deep-navy"
+                                        data-design-text-token="title-md">General Consultation</h2>
+                                    <p class="font-body text-body-sm text-on-surface-variant">Primary Outpatient Care
+                                    </p>
+                                </div>
+                            </header>
+                            <p class="font-body text-body-md text-on-surface-variant flex-1">Same-day outpatient
+                                consultations, preventive wellness exams, and chronic condition follow-ups.</p>
+                            <footer class="pt-2">
+                                <a href="../kwavonza-patient-dashboard/PatientDashboard.html"
+                                    class="w-full inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label px-4 py-2.5 rounded-control transition-colors duration-state-change">
+                                    <i data-lucide="calendar" class="w-4 h-4" aria-hidden="true"></i>
+                                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Book
+                                        Service</span>
+                                </a>
+                            </footer>
+                        </div>
+                    </article>
+
+                </div>
+                <div id="no-services-msg" hidden
+                    class="mt-8 bg-ice-blue border border-outline rounded-card p-8 text-center">
+                    <p class="font-title text-title-md text-deep-navy">No matching departments found</p>
+                    <p class="font-body text-body-md text-on-surface-variant mt-1">Try clearing your search keyword or
+                        selecting All Departments.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Unified Footer -->
+    <footer class="bg-deep-navy text-on-secondary py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+            <div class="md:col-span-5 flex flex-col gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-control bg-royal-blue flex items-center justify-center">
+                        <i data-lucide="heart-pulse" class="w-5 h-5 text-on-primary" aria-hidden="true"></i>
+                    </div>
+                    <span class="font-headline text-headline-sm text-on-primary">KwaVonza Medical Center</span>
+                </div>
+                <p class="font-body text-body-md text-pale-blue max-w-sm">Modern hospital care, diagnostics, and digital
+                    patient management serving Kitui and beyond.</p>
+            </div>
+            <div class="md:col-span-3 flex flex-col gap-2">
+                <h3 class="font-title text-title-md text-on-primary mb-1">Quick Links</h3>
+                <a href="../kwavonza-home/Home.html"
+                    class="font-body text-body-md text-pale-blue hover:text-on-primary">Home</a>
+                <a href="../kwavonza-services/Services.html"
+                    class="font-body text-body-md text-pale-blue hover:text-on-primary">Services</a>
+                <a href="../kwavonza-contacts/Contacts.html"
+                    class="font-body text-body-md text-pale-blue hover:text-on-primary">Contacts</a>
+                <a href="../kwavonza-login/Login.html"
+                    class="font-body text-body-md text-pale-blue hover:text-on-primary">Patient Portal</a>
+            </div>
+            <div class="md:col-span-4 flex flex-col gap-2">
+                <h3 class="font-title text-title-md text-on-primary mb-1">Emergency &amp; Contact</h3>
+                <p class="font-body text-body-md text-pale-blue flex items-center gap-2">
+                    <i data-lucide="phone" class="w-4 h-4 text-sky-blue" aria-hidden="true"></i>
+                    <span class="tabular-nums">+254 700 412 800</span>
+                </p>
+                <p class="font-body text-body-md text-pale-blue flex items-center gap-2">
+                    <i data-lucide="mail" class="w-4 h-4 text-sky-blue" aria-hidden="true"></i>
+                    <span>care@kwavonza.org</span>
+                </p>
+                <p class="font-body text-body-md text-pale-blue flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-sky-blue" aria-hidden="true"></i>
+                    <span>KwaVonza Road, Kitui County</span>
+                </p>
+            </div>
+        </div>
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-royal-blue/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="font-body text-body-sm text-pale-blue">© 2026 KwaVonza Hospital Management System. All rights
+                reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

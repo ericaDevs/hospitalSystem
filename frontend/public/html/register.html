@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — KwaVonza Hospital</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-navy': '#0A2540',
+                        'royal-blue': '#1D4ED8',
+                        'cerulean-blue': '#2563EB',
+                        'sky-blue': '#60A5FA',
+                        'ice-blue': '#EFF6FF',
+                        'ice-blue-border': '#DBEAFE',
+                        'pale-blue': '#93C5FD',
+                        'primary': '#1D4ED8',
+                        'on-primary': '#FFFFFF',
+                        'primary-hover': '#2563EB',
+                        'primary-container': '#DBEAFE',
+                        'on-primary-container': '#0A2540',
+                        'secondary': '#0A2540',
+                        'on-secondary': '#FFFFFF',
+                        'surface': '#FFFFFF',
+                        'on-surface': '#0A2540',
+                        'on-surface-variant': '#334E68',
+                        'surface-container-low': '#EFF6FF',
+                        'surface-container': '#DBEAFE',
+                        'background': '#FFFFFF',
+                        'on-background': '#0A2540',
+                        'outline': '#DBEAFE',
+                        'outline-strong': '#93C5FD',
+                        'outline-navy': '#0A2540',
+                        'alert-surface': '#EFF6FF',
+                        'on-alert-surface': '#0A2540',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'control': '8px',
+                        'card': '12px',
+                        'lg': '16px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '64px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Montserrat"', 'sans-serif'],
+                        'headline': ['"Montserrat"', 'sans-serif'],
+                        'title': ['"Montserrat"', 'sans-serif'],
+                        'body': ['"Montserrat"', 'sans-serif'],
+                        'label': ['"Montserrat"', 'sans-serif'],
+                    },
+                    fontSize: {
+                        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg-mobile': ['26px', { lineHeight: '34px', fontWeight: '700' }],
+                        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+                        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+                        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+                        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+                        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '200ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="bg-ice-blue text-on-surface font-body min-h-[1024px] flex flex-col justify-center py-10 px-4 sm:px-6"
+    data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <main class="w-full max-w-4xl mx-auto">
+        <div class="mb-6 flex items-center justify-between">
+            <a href="../kwavonza-home/Home.html"
+                class="inline-flex items-center gap-2 font-label text-label-md text-deep-navy hover:text-cerulean-blue">
+                <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Back to KwaVonza Home</span>
+            </a>
+        </div>
+
+        <div
+            class="bg-surface border border-outline rounded-card shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left Brand Split Panel (Matches Login) -->
+            <div class="lg:col-span-5 bg-deep-navy text-on-secondary p-8 flex flex-col justify-between gap-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-control bg-royal-blue flex items-center justify-center">
+                            <i data-lucide="heart-pulse" class="w-5 h-5 text-on-primary" aria-hidden="true"></i>
+                        </div>
+                        <span class="font-headline text-headline-sm text-on-primary">KwaVonza</span>
+                    </div>
+                    <h1 class="font-headline text-headline-md text-on-primary mb-3"
+                        data-design-text-token="headline-md">Create Your Patient Account</h1>
+                    <p class="font-body text-body-md text-pale-blue">Register once to book specialist visits, track
+                        diagnostics, and manage your family&#39;s care history.</p>
+                </div>
+
+                <div class="flex flex-col gap-3 pt-6 border-t border-royal-blue/40">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-sky-blue shrink-0" aria-hidden="true"></i>
+                        <span class="font-body text-body-sm text-pale-blue">Private, HIPAA-aligned digital
+                            records</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="stethoscope" class="w-5 h-5 text-sky-blue shrink-0" aria-hidden="true"></i>
+                        <span class="font-body text-body-sm text-pale-blue">Direct access to 50+ hospital
+                            specialists</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sign-Up Form Panel -->
+            <div class="lg:col-span-7 p-8 sm:p-10">
+                <div class="mb-6">
+                    <h2 class="font-headline text-headline-md text-deep-navy" data-design-text-token="headline-md">
+                        Patient Registration</h2>
+                    <p class="font-body text-body-md text-on-surface-variant mt-1">Complete your profile details below
+                        to get started.</p>
+                </div>
+
+                <form id="register-form" class="flex flex-col gap-4">
+                    <label class="flex flex-col gap-1.5">
+                        <span class="font-label text-label-md text-deep-navy" data-design-text-token="label-md">Full
+                            Name</span>
+                        <input type="text" required placeholder="Grace Mutua"
+                            class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
+                    </label>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <label class="flex flex-col gap-1.5">
+                            <span class="font-label text-label-md text-deep-navy"
+                                data-design-text-token="label-md">Email Address</span>
+                            <input type="email" required placeholder="grace.mutua@example.org"
+                                class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
+                        </label>
+
+                        <label class="flex flex-col gap-1.5">
+                            <span class="font-label text-label-md text-deep-navy"
+                                data-design-text-token="label-md">Phone Number</span>
+                            <input type="tel" required placeholder="+254 712 345 678"
+                                class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
+                        </label>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <label class="flex flex-col gap-1.5">
+                            <span class="font-label text-label-md text-deep-navy" data-design-text-token="label-md">Date
+                                of Birth</span>
+                            <input type="date" required
+                                class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
+                        </label>
+
+                        <label class="flex flex-col gap-1.5">
+                            <span class="font-label text-label-md text-deep-navy"
+                                data-design-text-token="label-md">Gender</span>
+                            <select required
+                                class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
+                                <option value disabled selected>Select gender</option>
+                                <option value="female">Female</option>
+                                <option value="male">Male</option>
+                                <option value="prefer-not-to-say">Prefer not to say</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <label class="flex flex-col gap-1.5">
+                            <span class="font-label text-label-md text-deep-navy"
+                                data-design-text-token="label-md">Password</span>
+                            <input type="password" required placeholder="Create password" autocomplete="new-password"
+                                class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
+                        </label>
+
+                        <label class="flex flex-col gap-1.5">
+                            <span class="font-label text-label-md text-deep-navy"
+                                data-design-text-token="label-md">Confirm Password</span>
+                            <input type="password" required placeholder="Repeat password" autocomplete="new-password"
+                                class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
+                        </label>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" data-component-id="button-primary" data-component-type="button"
+                            data-component-variant="primary"
+                            class="w-full inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label px-5 py-3 rounded-control transition-colors duration-state-change">
+                            <i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i>
+                            <span data-design-text-token="label-lg">Create Account</span>
+                        </button>
+                    </div>
+                </form>
+
+                <p class="font-body text-body-md text-on-surface-variant text-center mt-6 pt-6 border-t border-outline">
+                    Already have a KwaVonza account?
+                    <a href="../kwavonza-login/Login.html"
+                        class="font-label text-royal-blue hover:text-cerulean-blue ml-1">Sign in here</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>

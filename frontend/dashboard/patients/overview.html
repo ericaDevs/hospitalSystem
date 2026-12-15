@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard — KwaVonza Hospital</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-navy': '#0A2540',
+                        'royal-blue': '#1D4ED8',
+                        'cerulean-blue': '#2563EB',
+                        'sky-blue': '#60A5FA',
+                        'ice-blue': '#EFF6FF',
+                        'ice-blue-border': '#DBEAFE',
+                        'pale-blue': '#93C5FD',
+                        'primary': '#1D4ED8',
+                        'on-primary': '#FFFFFF',
+                        'primary-hover': '#2563EB',
+                        'primary-container': '#DBEAFE',
+                        'on-primary-container': '#0A2540',
+                        'secondary': '#0A2540',
+                        'on-secondary': '#FFFFFF',
+                        'surface': '#FFFFFF',
+                        'on-surface': '#0A2540',
+                        'on-surface-variant': '#334E68',
+                        'surface-container-low': '#EFF6FF',
+                        'surface-container': '#DBEAFE',
+                        'background': '#FFFFFF',
+                        'on-background': '#0A2540',
+                        'outline': '#DBEAFE',
+                        'outline-strong': '#93C5FD',
+                        'outline-navy': '#0A2540',
+                        'alert-surface': '#EFF6FF',
+                        'on-alert-surface': '#0A2540',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'control': '8px',
+                        'card': '12px',
+                        'lg': '16px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '64px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Montserrat"', 'sans-serif'],
+                        'headline': ['"Montserrat"', 'sans-serif'],
+                        'title': ['"Montserrat"', 'sans-serif'],
+                        'body': ['"Montserrat"', 'sans-serif'],
+                        'label': ['"Montserrat"', 'sans-serif'],
+                    },
+                    fontSize: {
+                        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg-mobile': ['26px', { lineHeight: '34px', fontWeight: '700' }],
+                        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+                        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+                        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+                        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+                        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '200ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="bg-ice-blue text-on-surface font-body min-h-[1024px] flex flex-col lg:flex-row"
+    data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Deep Navy Left Sidebar (Consistent with Admin Dashboard) -->
+    <aside
+        class="hidden lg:flex lg:w-64 bg-deep-navy text-on-secondary shrink-0 flex-col justify-between p-6 min-h-[1024px]"
+        data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col gap-8">
+            <a href="../kwavonza-home/Home.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-control bg-royal-blue flex items-center justify-center shrink-0">
+                    <i data-lucide="heart-pulse" class="w-5 h-5 text-on-primary" aria-hidden="true"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-headline text-headline-sm text-on-primary leading-none">KwaVonza</span>
+                    <span class="font-body text-body-sm text-pale-blue">Patient Portal</span>
+                </div>
+            </a>
+
+            <nav aria-label="Patient navigation" class="flex flex-col gap-1.5">
+                <a href="#welcome"
+                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-control bg-royal-blue text-on-primary font-label text-label-lg">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#book-appointment"
+                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-control text-pale-blue hover:bg-royal-blue/40 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                    <i data-lucide="calendar" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>Book Appointment</span>
+                </a>
+                <a href="#my-appointments"
+                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-control text-pale-blue hover:bg-royal-blue/40 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                    <i data-lucide="clipboard-list" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>Medical History</span>
+                </a>
+                <a href="../kwavonza-services/Services.html"
+                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-control text-pale-blue hover:bg-royal-blue/40 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                    <i data-lucide="stethoscope" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>Services</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="pt-6 border-t border-royal-blue/40">
+            <a href="../kwavonza-login/Login.html"
+                class="flex items-center gap-3 px-3.5 py-2.5 rounded-control text-pale-blue hover:bg-royal-blue/40 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+        <!-- Top Header -->
+        <header
+            class="bg-surface border-b border-outline px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4 sticky top-0 z-30">
+            <div class="flex items-center gap-3">
+                <button id="patient-menu-open" type="button" aria-label="Open sidebar menu"
+                    class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-control border border-outline text-deep-navy hover:bg-ice-blue">
+                    <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+                </button>
+                <h1 class="font-headline text-headline-sm sm:text-headline-md text-deep-navy"
+                    data-design-text-token="headline-md">Patient Care Dashboard</h1>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-9 h-9 rounded-full bg-royal-blue text-on-primary flex items-center justify-center font-label text-label-md">
+                    GM</div>
+                <div class="hidden sm:flex flex-col">
+                    <span class="font-label text-label-md text-deep-navy leading-tight">Grace Mutua</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums">ID: KV-2041</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Mobile Drawer -->
+        <div id="patient-mobile-drawer" hidden
+            class="lg:hidden bg-deep-navy text-on-secondary px-4 py-4 border-b border-royal-blue/40">
+            <div class="flex items-center justify-between mb-3">
+                <span class="font-title text-title-md text-on-primary">Patient Menu</span>
+                <button id="patient-menu-close" type="button" aria-label="Close sidebar menu"
+                    class="p-1.5 rounded-control text-pale-blue hover:text-on-primary">
+                    <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+                </button>
+            </div>
+            <nav class="grid grid-cols-2 gap-2">
+                <a href="#welcome"
+                    class="px-3 py-2 rounded-control bg-royal-blue text-on-primary font-label text-label-md">Overview</a>
+                <a href="#book-appointment"
+                    class="px-3 py-2 rounded-control text-pale-blue hover:bg-royal-blue/40 font-label text-label-md">Book
+                    Visit</a>
+                <a href="#my-appointments"
+                    class="px-3 py-2 rounded-control text-pale-blue hover:bg-royal-blue/40 font-label text-label-md">History</a>
+                <a href="../kwavonza-login/Login.html"
+                    class="px-3 py-2 rounded-control text-pale-blue hover:bg-royal-blue/40 font-label text-label-md">Logout</a>
+            </nav>
+        </div>
+
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-8 max-w-7xl w-full mx-auto">
+            <!-- Welcome Banner with Patient Summary -->
+            <section id="welcome"
+                class="bg-deep-navy text-on-secondary rounded-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
+                <div class="flex flex-col gap-2">
+                    <span
+                        class="inline-flex items-center gap-2 self-start bg-royal-blue text-on-primary px-3 py-1 rounded-full font-label text-label-sm">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span>Verified Patient Profile</span>
+                    </span>
+                    <h2 class="font-headline text-headline-lg-mobile sm:text-headline-md text-on-primary">Welcome back,
+                        Grace Mutua</h2>
+                    <p class="font-body text-body-md text-pale-blue max-w-xl">Review your upcoming specialist
+                        consultations, book new visits, or manage your medical history below.</p>
+                </div>
+                <div
+                    class="grid grid-cols-2 gap-4 bg-royal-blue/30 border border-sky-blue/30 rounded-card p-4 shrink-0">
+                    <div>
+                        <p class="font-body text-body-sm text-pale-blue">Primary Physician</p>
+                        <p class="font-title text-title-md text-on-primary">Dr. Amina Wanjiku</p>
+                    </div>
+                    <div>
+                        <p class="font-body text-body-sm text-pale-blue">Next Visit</p>
+                        <p class="font-title text-title-md text-on-primary tabular-nums">2026-12-18</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Book New Appointment Quick Form -->
+            <section id="book-appointment" class="bg-surface border border-outline rounded-card p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center gap-3 mb-6">
+                    <div
+                        class="w-10 h-10 rounded-control bg-ice-blue border border-outline flex items-center justify-center text-royal-blue shrink-0">
+                        <i data-lucide="calendar" class="w-5 h-5" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-headline text-headline-sm text-deep-navy">Book New Appointment</h2>
+                        <p class="font-body text-body-sm text-on-surface-variant">Schedule a consultation and add it
+                            directly to your appointments list.</p>
+                    </div>
+                </div>
+
+                <form id="patient-booking-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                    <label class="md:col-span-3 flex flex-col gap-1.5">
+                        <span class="font-label text-label-md text-deep-navy">Service / Department</span>
+                        <select id="book-service" required
+                            class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
+                            <option>Cardiology</option>
+                            <option>Pediatrics</option>
+                            <option>Diagnostics &amp; Lab</option>
+                            <option>Orthopedics</option>
+                            <option>General Consultation</option>
+                        </select>
+                    </label>
+
+                    <label class="md:col-span-3 flex flex-col gap-1.5">
+                        <span class="font-label text-label-md text-deep-navy">Preferred Doctor</span>
+                        <select id="book-doctor" required
+                            class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
+                            <option>Dr. Amina Wanjiku</option>
+                            <option>Dr. Peter Ochieng</option>
+                            <option>Dr. Faith Mwende</option>
+                            <option>Dr. Samuel Kiprop</option>
+                        </select>
+                    </label>
+
+                    <label class="md:col-span-2 flex flex-col gap-1.5">
+                        <span class="font-label text-label-md text-deep-navy">Date</span>
+                        <input id="book-date" type="date" required value="2026-12-22"
+                            class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
+                    </label>
+
+                    <label class="md:col-span-2 flex flex-col gap-1.5">
+                        <span class="font-label text-label-md text-deep-navy">Notes</span>
+                        <input id="book-notes" type="text" placeholder="Symptoms or reason"
+                            class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
+                    </label>
+
+                    <div class="md:col-span-2">
+                        <button type="submit"
+                            class="w-full inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label px-4 py-2.5 rounded-control transition-colors duration-state-change">
+                            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+                            <span data-design-text-token="label-lg">Book Visit</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- My Appointments & Medical History Searchable Table -->
+            <section id="my-appointments"
+                class="bg-surface border border-outline rounded-card shadow-sm overflow-hidden">
+                <div
+                    class="p-5 border-b border-outline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-headline text-headline-sm text-deep-navy">My Appointments &amp; Medical History
+                        </h2>
+                        <p class="font-body text-body-sm text-on-surface-variant">Search your bookings or cancel an
+                            upcoming appointment.</p>
+                    </div>
+                    <div class="relative w-full sm:w-72">
+                        <i data-lucide="search"
+                            class="w-4 h-4 text-royal-blue absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                            aria-hidden="true"></i>
+                        <input id="patient-history-search" type="search"
+                            placeholder="Search service, doctor, or date..."
+                            class="w-full rounded-control border border-outline-strong bg-ice-blue/50 pl-9 pr-3 py-2 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-ice-blue border-b border-outline">
+                            <tr>
+                                <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-navy">Department
+                                </th>
+                                <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-navy">Doctor</th>
+                                <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-navy">Date</th>
+                                <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-navy">Notes</th>
+                                <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-navy">Status</th>
+                                <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-navy text-right">
+                                    Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patient-appts-tbody" class="divide-y divide-outline">
+                            <tr class="even:bg-ice-blue/40 hover:bg-ice-blue transition-colors duration-state-change">
+                                <td class="px-4 py-3.5 font-body text-body-md text-deep-navy font-medium">Cardiology
+                                </td>
+                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Dr. Amina Wanjiku
+                                </td>
+                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant tabular-nums">
+                                    2026-12-18</td>
+                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Routine ECG
+                                    follow-up</td>
+                                <td class="px-4 py-3.5"><span
+                                        class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-deep-navy font-label text-label-sm">Upcoming</span>
+                                </td>
+                                <td class="px-4 py-3.5 text-right">
+                                    <button type="button" onclick="requestCancel(this)"
+                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control border border-deep-navy text-deep-navy hover:bg-deep-navy hover:text-on-primary font-label text-label-sm transition-colors duration-state-change">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                        <span>Delete</span>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="even:bg-ice-blue/40 hover:bg-ice-blue transition-colors duration-state-change">
+                                <td class="px-4 py-3.5 font-body text-body-md text-deep-navy font-medium">Diagnostics
+                                    &amp; Lab</td>
+                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Dr. Faith Mwende
+                                </td>
+                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant tabular-nums">
+                                    2026-11-04</td>
+                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Annual blood
+                                    panel</td>
+                                <td class="px-4 py-3.5"><span
+                                        class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-ice-blue border border-outline-strong text-deep-navy font-label text-label-sm">Completed</span>
+                                </td>
+                                <td class="px-4 py-3.5 text-right">
+                                    <button type="button" onclick="requestCancel(this)"
+                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control border border-deep-navy text-deep-navy hover:bg-deep-navy hover:text-on-primary font-label text-label-sm transition-colors duration-state-change">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                        <span>Delete</span>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Cancel/Delete Confirmation Modal (Deep Navy — No Red) -->
+    <dialog id="cancel-confirm-modal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal"
+        data-component-variant="alert"
+        class="rounded-card border border-deep-navy bg-surface p-0 w-full max-w-md shadow-xl backdrop:bg-deep-navy/50">
+        <header class="flex items-center gap-3 p-6 border-b border-outline bg-ice-blue">
+            <div
+                class="w-10 h-10 rounded-control bg-deep-navy text-on-primary flex items-center justify-center shrink-0">
+                <i data-lucide="trash-2" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <h2 class="font-headline text-headline-sm text-deep-navy">Cancel Appointment</h2>
+        </header>
+        <div class="p-6">
+            <p class="font-body text-body-md text-on-surface-variant">Are you sure you want to remove this appointment
+                from your KwaVonza schedule?</p>
+        </div>
+        <footer class="flex items-center justify-end gap-3 px-6 py-4 bg-ice-blue border-t border-outline">
+            <button type="button" onclick="document.getElementById(&#39;cancel-confirm-modal&#39;).close()"
+                class="px-4 py-2 rounded-control border border-outline-strong bg-surface text-deep-navy hover:bg-ice-blue font-label text-label-lg">Keep
+                Visit</button>
+            <button id="confirm-cancel-btn" type="button"
+                class="px-4 py-2 rounded-control bg-deep-navy hover:bg-royal-blue text-on-primary font-label text-label-lg">Confirm
+                Delete</button>
+        </footer>
+    </dialog>
+
+</body>
+
+</html>
