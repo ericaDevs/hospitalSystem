@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Request an appointment at KwaVonza Medical Center.">
+    <title>Appointments — KwaVonza Hospital</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-navy': '#0A2540',
+                        'royal-blue': '#1D4ED8',
+                        'cerulean-blue': '#2563EB',
+                        'sky-blue': '#60A5FA',
+                        'ice-blue': '#EFF6FF',
+                        'pale-blue': '#93C5FD',
+                        'surface': '#FFFFFF',
+                        'on-primary': '#FFFFFF',
+                        'on-secondary': '#FFFFFF',
+                        'on-surface-variant': '#334E68',
+                        'outline': '#DBEAFE',
+                        'outline-strong': '#93C5FD',
+                        'primary-container': '#DBEAFE',
+                    },
+                    borderRadius: {
+                        'control': '8px',
+                        'card': '12px',
+                    },
+                    fontFamily: {
+                        'display': ['"Montserrat"', 'sans-serif'],
+                        'headline': ['"Montserrat"', 'sans-serif'],
+                        'title': ['"Montserrat"', 'sans-serif'],
+                        'body': ['"Montserrat"', 'sans-serif'],
+                        'label': ['"Montserrat"', 'sans-serif'],
+                    },
+                    fontSize: {
+                        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+                        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+                        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+                        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                    },
+                },
+            },
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="min-h-screen flex flex-col bg-surface text-deep-navy font-body">
+    <header class="sticky top-0 z-40 border-b border-outline bg-surface">
+        <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+            <a href="index.html"
+                class="flex items-center gap-3 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue">
+                <span class="flex h-10 w-10 items-center justify-center rounded-control bg-royal-blue text-on-primary">
+                    <i data-lucide="heart-pulse" class="h-5 w-5" aria-hidden="true"></i>
+                </span>
+                <span class="flex flex-col">
+                    <span class="font-headline text-headline-sm leading-none">KwaVonza</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Medical Center</span>
+                </span>
+            </a>
+
+            <nav aria-label="Primary navigation" class="hidden items-center gap-8 md:flex">
+                <a href="index.html"
+                    class="py-1 font-label text-label-lg text-deep-navy transition-colors duration-state-change hover:text-cerulean-blue">Home</a>
+                <a href="services.html"
+                    class="py-1 font-label text-label-lg text-deep-navy transition-colors duration-state-change hover:text-cerulean-blue">Services</a>
+                <a href="contacts.html"
+                    class="py-1 font-label text-label-lg text-deep-navy transition-colors duration-state-change hover:text-cerulean-blue">Contacts</a>
+                <a href="appointment.html" aria-current="page"
+                    class="border-b-2 border-royal-blue py-1 font-label text-label-lg text-royal-blue">Appointments</a>
+            </nav>
+
+            <div class="hidden items-center gap-3 md:flex">
+                <a href="login.html"
+                    class="inline-flex items-center gap-2 rounded-control border border-royal-blue bg-surface px-4 py-2 font-label text-label-lg text-royal-blue transition-colors duration-state-change hover:bg-ice-blue">
+                    <i data-lucide="log-in" class="h-4 w-4" aria-hidden="true"></i>
+                    <span>Login</span>
+                </a>
+                <a href="register.html"
+                    class="inline-flex items-center gap-2 rounded-control bg-royal-blue px-4 py-2 font-label text-label-lg text-on-primary transition-colors duration-state-change hover:bg-cerulean-blue">
+                    <i data-lucide="user-plus" class="h-4 w-4" aria-hidden="true"></i>
+                    <span>Register</span>
+                </a>
+            </div>
+
+            <button id="mobile-menu-open" type="button" aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="mobile-drawer"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-control border border-outline text-deep-navy hover:bg-ice-blue md:hidden">
+                <i data-lucide="menu" class="h-5 w-5" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div id="mobile-drawer" hidden class="border-t border-outline bg-surface px-4 py-5 md:hidden">
+            <div class="mb-4 flex items-center justify-between">
+                <span class="font-title text-title-md">Navigation</span>
+                <button id="mobile-menu-close" type="button" aria-label="Close navigation menu"
+                    class="inline-flex h-9 w-9 items-center justify-center rounded-control border border-outline hover:bg-ice-blue">
+                    <i data-lucide="x" class="h-5 w-5" aria-hidden="true"></i>
+                </button>
+            </div>
+            <nav aria-label="Mobile navigation" class="mb-5 flex flex-col gap-2">
+                <a href="index.html" class="rounded-control px-3 py-2 font-label text-label-lg hover:bg-ice-blue">Home</a>
+                <a href="services.html" class="rounded-control px-3 py-2 font-label text-label-lg hover:bg-ice-blue">Services</a>
+                <a href="contacts.html" class="rounded-control px-3 py-2 font-label text-label-lg hover:bg-ice-blue">Contacts</a>
+                <a href="appointment.html" aria-current="page"
+                    class="rounded-control bg-ice-blue px-3 py-2 font-label text-label-lg text-royal-blue">Appointments</a>
+            </nav>
+            <div class="grid grid-cols-2 gap-3 border-t border-outline pt-4">
+                <a href="login.html"
+                    class="inline-flex items-center justify-center rounded-control border border-royal-blue py-2.5 font-label text-label-lg text-royal-blue">Login</a>
+                <a href="register.html"
+                    class="inline-flex items-center justify-center rounded-control bg-royal-blue py-2.5 font-label text-label-lg text-on-primary">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 bg-ice-blue py-12 lg:py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-10 max-w-3xl">
+                <p class="mb-3 inline-flex items-center gap-2 rounded-full border border-outline-strong bg-surface px-3 py-1 font-label text-label-md text-royal-blue">
+                    <i data-lucide="calendar-check" class="h-4 w-4" aria-hidden="true"></i>
+                    Patient appointments
+                </p>
+                <h1 class="font-display text-display-lg-mobile text-deep-navy lg:text-display-lg">Request an appointment</h1>
+                <p class="mt-3 font-body text-body-lg text-on-surface-variant">
+                    Tell us what care you need and when you would prefer to visit. Our team can confirm availability with you.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+                <section aria-labelledby="appointment-form-title"
+                    class="overflow-hidden rounded-card border border-outline bg-surface shadow-sm lg:col-span-8">
+                    <div class="border-b border-outline p-6 sm:p-8">
+                        <h2 id="appointment-form-title" class="font-headline text-headline-md">Appointment details</h2>
+                        <p class="mt-1 font-body text-body-md text-on-surface-variant">
+                            Fields marked <span class="text-royal-blue" aria-hidden="true">*</span> are required.
+                        </p>
+                    </div>
+
+                    <form id="appointment-form" class="flex flex-col gap-5 p-6 sm:p-8">
+                        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                            <label for="patient-name" class="flex flex-col gap-1.5">
+                                <span class="font-label text-label-md">Full name <span class="text-royal-blue" aria-hidden="true">*</span></span>
+                                <input id="patient-name" name="patient_name" type="text" autocomplete="name" required
+                                    placeholder="Your full name"
+                                    class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:outline-none focus:ring-2 focus:ring-sky-blue/40">
+                            </label>
+
+                            <label for="patient-phone" class="flex flex-col gap-1.5">
+                                <span class="font-label text-label-md">Phone number <span class="text-royal-blue" aria-hidden="true">*</span></span>
+                                <input id="patient-phone" name="phone" type="tel" autocomplete="tel" required
+                                    placeholder="+254 700 000 000"
+                                    class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:outline-none focus:ring-2 focus:ring-sky-blue/40">
+                            </label>
+                        </div>
+
+                        <label for="patient-email" class="flex flex-col gap-1.5">
+                            <span class="font-label text-label-md">Email address <span class="text-royal-blue" aria-hidden="true">*</span></span>
+                            <input id="patient-email" name="email" type="email" autocomplete="email" required
+                                placeholder="you@example.com"
+                                class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:outline-none focus:ring-2 focus:ring-sky-blue/40">
+                        </label>
+
+                        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                            <label for="appointment-service" class="flex flex-col gap-1.5">
+                                <span class="font-label text-label-md">Service or department <span class="text-royal-blue" aria-hidden="true">*</span></span>
+                                <select id="appointment-service" name="service" required
+                                    class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy focus:border-cerulean-blue focus:outline-none focus:ring-2 focus:ring-sky-blue/40">
+                                    <option value="" selected disabled>Select a service</option>
+                                    <option value="general-consultation">General consultation</option>
+                                    <option value="cardiology">Cardiology</option>
+                                    <option value="pediatrics">Pediatrics</option>
+                                    <option value="orthopedics">Orthopedics</option>
+                                    <option value="diagnostics-lab">Diagnostics &amp; Lab</option>
+                                </select>
+                            </label>
+
+                            <label for="appointment-date" class="flex flex-col gap-1.5">
+                                <span class="font-label text-label-md">Preferred date <span class="text-royal-blue" aria-hidden="true">*</span></span>
+                                <input id="appointment-date" name="date" type="date" required
+                                    class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy focus:border-cerulean-blue focus:outline-none focus:ring-2 focus:ring-sky-blue/40">
+                            </label>
+                        </div>
+
+                        <label for="appointment-time" class="flex flex-col gap-1.5 sm:max-w-[calc(50%-0.625rem)]">
+                            <span class="font-label text-label-md">Preferred time <span class="text-royal-blue" aria-hidden="true">*</span></span>
+                            <select id="appointment-time" name="time" required
+                                class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy focus:border-cerulean-blue focus:outline-none focus:ring-2 focus:ring-sky-blue/40">
+                                <option value="" selected disabled>Select a time</option>
+                                <option value="08:00">8:00 AM</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="13:00">1:00 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                            </select>
+                        </label>
+
+                        <label for="appointment-notes" class="flex flex-col gap-1.5">
+                            <span class="font-label text-label-md">Notes for the care team <span class="font-body text-body-sm text-on-surface-variant">(optional)</span></span>
+                            <textarea id="appointment-notes" name="notes" rows="3" maxlength="500"
+                                placeholder="Share a brief note about your visit (do not include urgent or highly sensitive information)."
+                                class="w-full resize-y rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:outline-none focus:ring-2 focus:ring-sky-blue/40"></textarea>
+                        </label>
+
+                        <div id="appointment-demo-notice" hidden role="status" aria-live="polite"
+                            class="rounded-control border border-outline-strong bg-ice-blue p-4 font-body text-body-md text-deep-navy">
+                            This page is a frontend demo and is not connected to a booking system. Your appointment request has not been sent or saved.
+                        </div>
+
+                        <div class="flex flex-col gap-3 border-t border-outline pt-5 sm:flex-row sm:items-center sm:justify-between">
+                            <p class="max-w-md font-body text-body-sm text-on-surface-variant">
+                                This form is for appointment requests only. For emergencies, call
+                                <a href="tel:+254711999000" class="font-label text-royal-blue underline">+254 711 999 000</a>.
+                            </p>
+                            <button type="submit"
+                                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-control bg-royal-blue px-6 py-3 font-label text-label-lg text-on-primary transition-colors duration-state-change hover:bg-cerulean-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue focus-visible:ring-offset-2">
+                                <i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>
+                                Request appointment
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <aside aria-labelledby="booking-help-title" class="flex flex-col gap-6 lg:col-span-4">
+                    <section class="rounded-card border border-outline bg-surface p-6 shadow-sm">
+                        <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-control bg-ice-blue text-royal-blue">
+                            <i data-lucide="clipboard-check" class="h-5 w-5" aria-hidden="true"></i>
+                        </div>
+                        <h2 id="booking-help-title" class="font-headline text-headline-sm">What happens next?</h2>
+                        <ol class="mt-5 flex flex-col gap-4">
+                            <li class="flex items-start gap-3">
+                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-container font-label text-label-md text-deep-navy">1</span>
+                                <span class="font-body text-body-md text-on-surface-variant">Choose a service and your preferred visit time.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-container font-label text-label-md text-deep-navy">2</span>
+                                <span class="font-body text-body-md text-on-surface-variant">Our care team will contact you to confirm availability.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-container font-label text-label-md text-deep-navy">3</span>
+                                <span class="font-body text-body-md text-on-surface-variant">Bring any relevant referral or visit documents with you.</span>
+                            </li>
+                        </ol>
+                    </section>
+
+                    <section class="rounded-card border border-outline bg-surface p-6 shadow-sm">
+                        <h2 class="font-headline text-headline-sm">Need help booking?</h2>
+                        <p class="mt-2 font-body text-body-md text-on-surface-variant">
+                            Call our reception team for appointment assistance.
+                        </p>
+                        <a href="tel:+254700412800"
+                            class="mt-4 inline-flex items-center gap-2 font-label text-label-lg text-royal-blue hover:text-cerulean-blue">
+                            <i data-lucide="phone" class="h-4 w-4" aria-hidden="true"></i>
+                            +254 700 412 800
+                        </a>
+                        <p class="mt-3 font-body text-body-sm text-on-surface-variant">Outpatient services: Monday–Saturday, 7:00 AM–8:00 PM.</p>
+                    </section>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-deep-navy py-8 text-on-secondary">
+        <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+            <a href="index.html" class="inline-flex items-center gap-3">
+                <span class="flex h-9 w-9 items-center justify-center rounded-control bg-royal-blue">
+                    <i data-lucide="heart-pulse" class="h-5 w-5" aria-hidden="true"></i>
+                </span>
+                <span class="font-headline text-title-md text-on-primary">KwaVonza Medical Center</span>
+            </a>
+            <p class="font-body text-body-sm text-pale-blue">© 2026 KwaVonza Hospital Management System.</p>
+        </div>
+    </footer>
+
+    <script src="../script/scripts.js"></script>
+</body>
+
+</html>
