@@ -1,73 +1,39 @@
 # KwaVonza Hospital Management System
 
-KwaVonza is a hospital management system project. The current repository contains a static HTML/CSS/JavaScript frontend prototype for public hospital information, patient access, and administration. The backend is planned to use PHP and MySQL but has not been implemented yet.
+KwaVonza is a static HTML, CSS, and JavaScript prototype for a hospital management system. It keeps one dashboard: the admin overview, where the admin can review patient and appointment records, search them, add linked records, and remove records.
 
 ## Project structure
 
 ```text
 .
-├── backend/                         # Empty; PHP API and MySQL integration are planned
+├── backend/                         # Empty; no backend is included
 ├── frontend/
 │   ├── public/
-│   │   ├── html/
-│   │   │   ├── index.html           # Public landing page
-│   │   │   ├── services.html        # Hospital services and service search/filter UI
-│   │   │   ├── contacts.html        # Contact information and contact form UI
-│   │   │   ├── login.html           # Patient/admin login UI
-│   │   │   └── register.html        # Patient registration UI
+│   │   ├── html/                    # Public information and account pages
 │   │   └── script/
 │   │       └── scripts.js           # Public-page interaction handlers
 │   └── dashboard/
 │       ├── admin/
-│       │   ├── overview.html        # Admin overview, patients and appointments UI
-│       │   ├── appointments.html    # Empty placeholder
-│       │   ├── patients.html        # Empty placeholder
-│       │   ├── services.html        # Empty placeholder
-│       │   └── layout.html          # Empty placeholder
-│       ├── patients/
-│       │   ├── overview.html        # Patient booking and appointment-history UI
-│       │   └── layout.html          # Empty placeholder
+│       │   └── overview.html        # The single admin dashboard
 │       └── scripts/
-│           └── dashboard.js         # Dashboard interaction handlers
+│           └── dashboard.js         # Admin dashboard interactions
 └── README.md
 ```
 
-## Frontend features
+The public hospital pages and account screens remain separate from the dashboard. Existing navigation links have not been changed.
 
-- Public landing page with hospital information and featured departments.
-- Services page with service cards, search, and category filters.
-- Contact page with a client-side form confirmation.
-- Patient registration and login screens, including a patient/admin role selector.
-- Patient dashboard UI for booking and viewing appointments.
-- Admin dashboard UI for searching patient and appointment records, adding entries, and removing rows.
-- Responsive layouts styled with Tailwind CSS; icons use Lucide and the interface uses the Montserrat font.
+## Dashboard features
 
-Tailwind CSS, Lucide, and Montserrat are currently loaded from external CDNs, so an internet connection is needed to load those assets.
+- Summary cards for patients, appointments, services, and pending requests.
+- Searchable patient and appointment tables.
+- A single form for adding a patient and a linked appointment.
+- Confirmation dialogs for removing records.
+- Responsive layout using Tailwind CSS, Lucide icons, and the Montserrat font, loaded from external CDNs.
 
 ## Current implementation status
 
-The frontend is a prototype and does not persist data. Forms and dashboard actions are currently client-side demonstrations; there are no PHP endpoints, database connection, MySQL schema, authentication, or server-side validation in the repository. The JavaScript files under `frontend/public/script/` and `frontend/dashboard/scripts/` are not currently referenced by the HTML pages, so their interactions will not run until the pages load the appropriate scripts.
+This is a front-end demonstration only. Dashboard changes are held in the browser page and do not persist. There is no PHP application, MySQL database, authentication, or server-side validation in the repository.
 
-Some navigation links also reference older `kwavonza-*` paths that do not match the current file structure. Update those links when wiring the pages together.
+## Running the frontend
 
-## Running the current frontend
-
-You can open `frontend/public/html/index.html` in a browser to inspect the static landing page. For development, serve the project through a local web server rather than relying on `file://` URLs. The PHP backend is not yet runnable because no PHP application or database setup has been added.
-
-## Planned backend
-
-The intended backend stack is:
-
-- PHP for server-side application logic and HTTP endpoints.
-- MySQL for persistent storage.
-- A PHP database driver such as PDO with prepared statements for database access.
-
-Backend responsibilities will include user registration and login, authorization for patient and administrator roles, service data, appointment booking and management, and contact-form submissions. A database schema, API contract, PHP version, and local setup instructions still need to be defined as backend development begins. Store database credentials outside version control and validate and authorize all requests on the server.
-
-## Suggested next steps
-
-1. Define the MySQL schema and the PHP API routes for users, services, appointments, and contact submissions.
-2. Implement secure authentication and role-based authorization.
-3. Connect the existing forms and dashboard actions to the API, and load the local JavaScript files from their pages.
-4. Fix page links to use the current frontend paths.
-5. Add backend configuration and setup instructions once the PHP application and database schema exist.
+Open `frontend/public/html/index.html` or `frontend/dashboard/admin/overview.html` in a browser. For local development, serve the project through a web server rather than relying on `file://` URLs.

@@ -1,5 +1,39 @@
 // ADMIN DASHBOARD
 let rowToDelete = null;
+function createTextCell(text, className) {
+    const cell = document.createElement('td');
+    cell.className = className;
+    cell.textContent = text;
+    return cell;
+}
+function createStatusCell(status) {
+    const cell = document.createElement('td');
+    const badge = document.createElement('span');
+    badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-deep-navy font-label text-label-sm';
+    badge.textContent = status;
+    cell.append(badge);
+    return cell;
+}
+function createDeleteCell() {
+    const cell = document.createElement('td');
+    cell.className = 'px-4 py-3.5 text-right';
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control border border-deep-navy text-deep-navy hover:bg-deep-navy hover:text-on-primary font-label text-label-sm transition-colors duration-state-change';
+    button.addEventListener('click', () => requestDelete(button));
+
+    const icon = document.createElement('i');
+    icon.dataset.lucide = 'trash-2';
+    icon.className = 'w-3.5 h-3.5';
+    icon.setAttribute('aria-hidden', 'true');
+
+    const label = document.createElement('span');
+    label.textContent = 'Delete';
+    button.append(icon, label);
+    cell.append(button);
+    return cell;
+}
 function switchTab(tab) {
     const pPanel = document.getElementById('panel-patients');
     const aPanel = document.getElementById('panel-appointments');
@@ -51,12 +85,26 @@ document.addEventListener('DOMContentLoaded', () => {
             const randId = Math.floor(2044 + Math.random() * 90);
             const pRow = document.createElement('tr');
             pRow.className = 'even:bg-ice-blue/40 hover:bg-ice-blue transition-colors duration-state-change';
-            pRow.innerHTML = `<td class="px-4 py-3.5 font-body text-body-md text-deep-navy tabular-nums">KV-${randId}</td><td class="px-4 py-3.5 font-body text-body-md text-deep-navy font-medium">${name}</td><td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">${dept}</td><td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">${doc}</td><td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-deep-navy font-label text-label-sm">Active</span></td><td class="px-4 py-3.5 text-right"><button type="button" onclick="requestDelete(this)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control border border-deep-navy text-deep-navy hover:bg-deep-navy hover:text-on-primary font-label text-label-sm transition-colors duration-state-change"><i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Delete</span></button></td>`;
+            pRow.append(
+                createTextCell(`KV-${randId}`, 'px-4 py-3.5 font-body text-body-md text-deep-navy tabular-nums'),
+                createTextCell(name, 'px-4 py-3.5 font-body text-body-md text-deep-navy font-medium'),
+                createTextCell(dept, 'px-4 py-3.5 font-body text-body-md text-on-surface-variant'),
+                createTextCell(doc, 'px-4 py-3.5 font-body text-body-md text-on-surface-variant'),
+                createStatusCell('Active'),
+                createDeleteCell()
+            );
             document.getElementById('patients-tbody').prepend(pRow);
 
             const aRow = document.createElement('tr');
             aRow.className = 'even:bg-ice-blue/40 hover:bg-ice-blue transition-colors duration-state-change';
-            aRow.innerHTML = `<td class="px-4 py-3.5 font-body text-body-md text-deep-navy tabular-nums">APT-${randId - 1100}</td><td class="px-4 py-3.5 font-body text-body-md text-deep-navy font-medium">${name}</td><td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">${dept}</td><td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant tabular-nums">${date}</td><td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-deep-navy font-label text-label-sm">Scheduled</span></td><td class="px-4 py-3.5 text-right"><button type="button" onclick="requestDelete(this)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control border border-deep-navy text-deep-navy hover:bg-deep-navy hover:text-on-primary font-label text-label-sm transition-colors duration-state-change"><i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Delete</span></button></td>`;
+            aRow.append(
+                createTextCell(`APT-${randId - 1100}`, 'px-4 py-3.5 font-body text-body-md text-deep-navy tabular-nums'),
+                createTextCell(name, 'px-4 py-3.5 font-body text-body-md text-deep-navy font-medium'),
+                createTextCell(dept, 'px-4 py-3.5 font-body text-body-md text-on-surface-variant'),
+                createTextCell(date, 'px-4 py-3.5 font-body text-body-md text-on-surface-variant tabular-nums'),
+                createStatusCell('Scheduled'),
+                createDeleteCell()
+            );
             document.getElementById('appointments-tbody').prepend(aRow);
             if (window.lucide) lucide.createIcons();
             addForm.reset();
@@ -75,63 +123,4 @@ document.addEventListener('DOMContentLoaded', () => {
     const gSearch = document.getElementById('global-admin-search');
     if (tSearch) tSearch.addEventListener('input', (e) => filterTables(e.target.value));
     if (gSearch) gSearch.addEventListener('input', (e) => filterTables(e.target.value));
-});
-
-
-
-
-
-
-
-
-// PATIENTS DASHBOARD
-let apptToDelete = null;
-function requestCancel(btn) {
-    apptToDelete = btn.closest('tr');
-    document.getElementById('cancel-confirm-modal').showModal();
-}
-document.addEventListener('DOMContentLoaded', () => {
-    if (window.lucide) lucide.createIcons();
-    const openMenu = document.getElementById('patient-menu-open');
-    const closeMenu = document.getElementById('patient-menu-close');
-    const mobileDrawer = document.getElementById('patient-mobile-drawer');
-    if (openMenu && mobileDrawer) openMenu.addEventListener('click', () => mobileDrawer.toggleAttribute('hidden'));
-    if (closeMenu && mobileDrawer) closeMenu.addEventListener('click', () => mobileDrawer.setAttribute('hidden', ''));
-
-    const confirmBtn = document.getElementById('confirm-cancel-btn');
-    if (confirmBtn) {
-        confirmBtn.addEventListener('click', () => {
-            if (apptToDelete) apptToDelete.remove();
-            apptToDelete = null;
-            document.getElementById('cancel-confirm-modal').close();
-        });
-    }
-
-    const bookingForm = document.getElementById('patient-booking-form');
-    if (bookingForm) {
-        bookingForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const svc = document.getElementById('book-service').value;
-            const doc = document.getElementById('book-doctor').value;
-            const dt = document.getElementById('book-date').value;
-            const notes = document.getElementById('book-notes').value.trim() || 'General consultation';
-            const row = document.createElement('tr');
-            row.className = 'even:bg-ice-blue/40 hover:bg-ice-blue transition-colors duration-state-change';
-            row.innerHTML = `<td class="px-4 py-3.5 font-body text-body-md text-deep-navy font-medium">${svc}</td><td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">${doc}</td><td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant tabular-nums">${dt}</td><td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">${notes}</td><td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-deep-navy font-label text-label-sm">Upcoming</span></td><td class="px-4 py-3.5 text-right"><button type="button" onclick="requestCancel(this)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control border border-deep-navy text-deep-navy hover:bg-deep-navy hover:text-on-primary font-label text-label-sm transition-colors duration-state-change"><i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Delete</span></button></td>`;
-            document.getElementById('patient-appts-tbody').prepend(row);
-            if (window.lucide) lucide.createIcons();
-            bookingForm.reset();
-        });
-    }
-
-    const searchInput = document.getElementById('patient-history-search');
-    if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-            const q = e.target.value.trim().toLowerCase();
-            document.querySelectorAll('#patient-appts-tbody tr').forEach((tr) => {
-                if (!q || tr.textContent.toLowerCase().includes(q)) tr.removeAttribute('hidden');
-                else tr.setAttribute('hidden', '');
-            });
-        });
-    }
 });
