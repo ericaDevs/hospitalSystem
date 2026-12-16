@@ -1,6 +1,10 @@
 # KwaVonza Hospital Management System
 
+<<<<<<< HEAD
 KwaVonza is a static HTML, CSS, and JavaScript prototype for a hospital management system. It keeps one dashboard: the admin overview, where the admin can review patient and appointment records, search them, add linked records, and remove records.
+=======
+KwaVonza is a hospital management system project. The repository contains a static HTML/CSS/JavaScript frontend for public hospital information, patient access, and administration. The backend is built by PHP and MySQL.
+>>>>>>> d3c0da20c8477b9f810660133ffb7e7b6df07ed2
 
 ## Project structure
 
