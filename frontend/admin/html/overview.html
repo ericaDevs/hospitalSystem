@@ -13,32 +13,36 @@
             theme: {
                 extend: {
                     colors: {
-                        'deep-navy': '#0A2540',
-                        'royal-blue': '#1D4ED8',
-                        'cerulean-blue': '#2563EB',
-                        'sky-blue': '#60A5FA',
-                        'ice-blue': '#EFF6FF',
-                        'ice-blue-border': '#DBEAFE',
-                        'pale-blue': '#93C5FD',
-                        'primary': '#1D4ED8',
+                        'deep-navy': '#1A365D',
+                        'royal-blue': '#2B6CB0',
+                        'cerulean-blue': '#3182CE',
+                        'sky-blue': '#63B3ED',
+                        'ice-blue': '#FAF6F0',
+                        'ice-blue-border': '#E2D9CE',
+                        'pale-blue': '#BEE3F8',
+                        'accent-red': '#C83228',
+                        'accent-red-hover': '#A8261E',
+                        'accent-red-soft': '#FDF2F2',
+                        'accent-red-border': '#F5C2C0',
+                        'primary': '#2B6CB0',
                         'on-primary': '#FFFFFF',
-                        'primary-hover': '#2563EB',
-                        'primary-container': '#DBEAFE',
-                        'on-primary-container': '#0A2540',
-                        'secondary': '#0A2540',
+                        'primary-hover': '#C83228',
+                        'primary-container': '#EBF4FF',
+                        'on-primary-container': '#1A365D',
+                        'secondary': '#1A365D',
                         'on-secondary': '#FFFFFF',
                         'surface': '#FFFFFF',
-                        'on-surface': '#0A2540',
-                        'on-surface-variant': '#334E68',
-                        'surface-container-low': '#EFF6FF',
-                        'surface-container': '#DBEAFE',
+                        'on-surface': '#1A365D',
+                        'on-surface-variant': '#3D4F63',
+                        'surface-container-low': '#FAF6F0',
+                        'surface-container': '#EFE8DE',
                         'background': '#FFFFFF',
-                        'on-background': '#0A2540',
-                        'outline': '#DBEAFE',
-                        'outline-strong': '#93C5FD',
-                        'outline-navy': '#0A2540',
-                        'alert-surface': '#EFF6FF',
-                        'on-alert-surface': '#0A2540',
+                        'on-background': '#1A365D',
+                        'outline': '#E2D9CE',
+                        'outline-strong': '#90CDF4',
+                        'outline-navy': '#1A365D',
+                        'alert-surface': '#FDF2F2',
+                        'on-alert-surface': '#8B1E17',
                     },
                     borderRadius: {
                         'sm': '4px',
@@ -293,7 +297,7 @@
                         </div>
                         <button id="open-add-modal" type="button" data-component-id="button-with-icon"
                             data-component-type="button" data-component-variant="with-icon"
-                            class="inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label px-4 py-2 rounded-control transition-colors duration-state-change shrink-0">
+                            class="inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label px-4 py-2 rounded-control transition-colors duration-state-change shrink-0 border-b-2 border-accent-red">
                             <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
                             <span data-design-text-token="label-lg">Add New Record</span>
                         </button>
@@ -485,7 +489,7 @@
                 <button type="button" onclick="document.getElementById(&#39;add-record-modal&#39;).close()"
                     class="px-4 py-2 rounded-control border border-outline-strong bg-surface text-deep-navy hover:bg-ice-blue font-label text-label-lg">Cancel</button>
                 <button type="submit"
-                    class="px-4 py-2 rounded-control bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label text-label-lg">Save
+                    class="px-4 py-2 rounded-control bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label text-label-lg border-b-2 border-accent-red">Save
                     Linked Record</button>
             </footer>
         </form>

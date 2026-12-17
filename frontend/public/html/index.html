@@ -13,32 +13,36 @@
             theme: {
                 extend: {
                     colors: {
-                        'deep-navy': '#0A2540',
-                        'royal-blue': '#1D4ED8',
-                        'cerulean-blue': '#2563EB',
-                        'sky-blue': '#60A5FA',
-                        'ice-blue': '#EFF6FF',
-                        'ice-blue-border': '#DBEAFE',
-                        'pale-blue': '#93C5FD',
-                        'primary': '#1D4ED8',
+                        'deep-navy': '#1A365D',
+                        'royal-blue': '#2B6CB0',
+                        'cerulean-blue': '#3182CE',
+                        'sky-blue': '#63B3ED',
+                        'ice-blue': '#FAF6F0',
+                        'ice-blue-border': '#E2D9CE',
+                        'pale-blue': '#BEE3F8',
+                        'accent-red': '#C83228',
+                        'accent-red-hover': '#A8261E',
+                        'accent-red-soft': '#FDF2F2',
+                        'accent-red-border': '#F5C2C0',
+                        'primary': '#2B6CB0',
                         'on-primary': '#FFFFFF',
-                        'primary-hover': '#2563EB',
-                        'primary-container': '#DBEAFE',
-                        'on-primary-container': '#0A2540',
-                        'secondary': '#0A2540',
+                        'primary-hover': '#C83228',
+                        'primary-container': '#EBF4FF',
+                        'on-primary-container': '#1A365D',
+                        'secondary': '#1A365D',
                         'on-secondary': '#FFFFFF',
                         'surface': '#FFFFFF',
-                        'on-surface': '#0A2540',
-                        'on-surface-variant': '#334E68',
-                        'surface-container-low': '#EFF6FF',
-                        'surface-container': '#DBEAFE',
+                        'on-surface': '#1A365D',
+                        'on-surface-variant': '#3D4F63',
+                        'surface-container-low': '#FAF6F0',
+                        'surface-container': '#EFE8DE',
                         'background': '#FFFFFF',
-                        'on-background': '#0A2540',
-                        'outline': '#DBEAFE',
-                        'outline-strong': '#93C5FD',
-                        'outline-navy': '#0A2540',
-                        'alert-surface': '#EFF6FF',
-                        'on-alert-surface': '#0A2540',
+                        'on-background': '#1A365D',
+                        'outline': '#E2D9CE',
+                        'outline-strong': '#90CDF4',
+                        'outline-navy': '#1A365D',
+                        'alert-surface': '#FDF2F2',
+                        'on-alert-surface': '#8B1E17',
                     },
                     borderRadius: {
                         'sm': '4px',
@@ -114,8 +118,8 @@
             <a href="index.html"
                 class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue rounded-control">
                 <div
-                    class="w-10 h-10 rounded-control bg-royal-blue text-on-primary flex items-center justify-center shrink-0">
-                    <i data-lucide="heart-pulse" class="w-5 h-5" aria-hidden="true"></i>
+                    class="w-12 h-12 rounded-control flex items-center justify-center shrink-0">
+                    <img src="/D120_1685_2024/images/logo.jpeg" alt="logo">
                 </div>
                 <div class="flex flex-col">
                     <span class="font-headline text-headline-sm text-deep-navy leading-none"
@@ -148,7 +152,7 @@
                 </a>
                 <a href="register.html" data-component-id="button-primary"
                     data-component-type="button" data-component-variant="primary"
-                    class="inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label px-4 py-2 rounded-control transition-colors duration-state-change">
+                    class="inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label px-4 py-2 rounded-control transition-colors duration-state-change border-b-2 border-accent-red">
                     <i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i>
                     <span class="font-label text-label-lg" data-design-text-token="label-lg">Register</span>
                 </a>
@@ -181,7 +185,7 @@
                 <a href="login.html"
                     class="inline-flex items-center justify-center gap-2 border border-royal-blue text-royal-blue font-label text-label-lg py-2.5 rounded-control">Login</a>
                 <a href="register.html"
-                    class="inline-flex items-center justify-center gap-2 bg-royal-blue text-on-primary font-label text-label-lg py-2.5 rounded-control">Register</a>
+                    class="inline-flex items-center justify-center gap-2 bg-royal-blue text-on-primary font-label text-label-lg py-2.5 rounded-control border-b-2 border-accent-red">Register</a>
             </div>
         </div>
     </header>
@@ -193,7 +197,7 @@
                 class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <div class="lg:col-span-6 flex flex-col gap-6">
                     <div
-                        class="inline-flex items-center gap-2 self-start bg-primary-container text-deep-navy px-3.5 py-1.5 rounded-full">
+                        class="inline-flex items-center gap-2 self-start bg-accent-red-soft border border-accent-red-border text-accent-red px-3.5 py-1.5 rounded-full">
                         <i data-lucide="shield-check" class="w-4 h-4 text-royal-blue" aria-hidden="true"></i>
                         <span class="font-label text-label-sm" data-design-text-token="label-sm">Accredited Clinical
                             Excellence</span>
@@ -211,7 +215,7 @@
                         <a href="appointment.html"
                             data-component-id="button-with-icon" data-component-type="button"
                             data-component-variant="with-icon"
-                            class="inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label px-6 py-3 rounded-control transition-colors duration-state-change">
+                            class="inline-flex items-center justify-center gap-2 bg-accent-red hover:bg-cerulean-blue text-on-primary font-label px-6 py-3 rounded-control transition-colors duration-state-change">
                             <i data-lucide="calendar" class="w-4 h-4" aria-hidden="true"></i>
                             <span class="font-label text-label-lg" data-design-text-token="label-lg">Book
                                 Appointment</span>
@@ -224,11 +228,30 @@
                                 Services</span>
                         </a>
                     </div>
+                    <div class="grid grid-cols-3 gap-3 pt-2 border-t border-outline">
+                        <div>
+                            <p class="font-label text-label-sm text-accent-red font-semibold">24/7 Emergency</p>
+                            <p class="font-body text-body-sm text-on-surface-variant">Rapid trauma &amp; triage</p>
+                        </div>
+                        <div>
+                            <p class="font-label text-label-sm text-deep-navy font-semibold">Maternity &amp; Theatre</p>
+                            <p class="font-body text-body-sm text-on-surface-variant">Safe deliveries &amp; surgery</p>
+                        </div>
+                        <div>
+                            <p class="font-label text-label-sm text-deep-navy font-semibold">Lab &amp; Ultrasound</p>
+                            <p class="font-body text-body-sm text-on-surface-variant">Same-day diagnostics</p>
+                        </div>
+                    </div>
+                    <div class="hidden">
+                        <a>
+                            <span>
+                        </a>
+                    </div>
                 </div>
 
                 <div class="lg:col-span-6">
                     <div class="relative rounded-card overflow-hidden border border-outline shadow-md bg-deep-navy">
-                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAhxNPnzd1abB5vN7TIOf0PihbViXBY7t4jQ-P14oUZL07aeB2TYtP09qEE-iRjhA3PaFzGoa8Y-fLkZgHpPaaO5SHrPdmS76OaSufyXfrDGj6FrxbntVbIWhuTU20d-a_DQ_HGOJyn8J-xneSGFRhV2GL8VqDizzsw0cTrYWCRMKNqyG6sd3X8n6dSOFDl2ddfRUdmne6Fh2z-deXGjlaE-SVx0UJ1UbArMBvZbttNoxCQHHh-FbrsDu_uQ"
+                        <img src="/D120_1685_2024/images/front image.jpeg"
                             alt="KwaVonza Hospital medical team smiling in modern lobby"
                             class="w-full h-80 sm:h-96 object-cover">
                         <div class="absolute inset-0 bg-deep-navy/15 pointer-events-none"></div>
@@ -377,7 +400,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-5">
                     <div class="relative rounded-card overflow-hidden border border-outline shadow-sm bg-deep-navy">
-                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFTxILzcGI7973G-Vb42YMprq6ECcvnlirioe4onkXs-RB6zd6WkKMR0vBoGt-z3NjRiDxTEJBggONddvGiLnYe3NU7dNppNeZCeh5zY6zgdgrR9IDr2Y3_BOc2I_w3Cs0-6ENwHgAXXb0Gej6HMZdouthOCD18MTFVc0xy8i3pSwJto8ztQcTsxbv53WF7eP_46s45tinL0eX7x4NpkVABxD3hqGRPqfLRttdOlVquVdWxOse9a-bH6QPTdiDrRAQ1Ejg"
+                        <img src="/D120_1685_2024/images/new pharmacy.jpeg"
                             alt="KwaVonza Medical Center exterior building" class="w-full h-72 object-cover">
                         <div class="absolute inset-0 bg-deep-navy/10 pointer-events-none"></div>
                     </div>
@@ -385,6 +408,10 @@
                 <div class="lg:col-span-7 flex flex-col gap-6">
                     <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-navy"
                         data-design-text-token="headline-lg">Why Patients Trust KwaVonza</h2>
+                    <p>At Kwa Vonza Cottage Hospital, we combine compassionate, patient-centered care with modern medical efficiency to keep
+                    your family healthy. Our dedicated clinical team provides reliable outpatient, maternity, and diagnostic services
+                    supported by secure digital records and streamlined appointments, ensuring every visit is safe, timely, and tailored to
+                    your needs.</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="bg-surface border border-outline rounded-card p-5 flex items-start gap-3">
                             <i data-lucide="shield-check" class="w-5 h-5 text-royal-blue shrink-0 mt-0.5"
@@ -415,10 +442,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8">
             <div class="md:col-span-5 flex flex-col gap-3">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-control bg-royal-blue flex items-center justify-center">
-                        <i data-lucide="heart-pulse" class="w-5 h-5 text-on-primary" aria-hidden="true"></i>
+                    <div class="w-12 h-12 rounded-control flex items-center justify-center">
+                        <img src="/D120_1685_2024/images/logo.jpeg" alt="logo">
                     </div>
-                    <span class="font-headline text-headline-sm text-on-primary">KwaVonza Medical Center</span>
+                    <span class="font-headline text-headline-sm text-on-primary">KwaVonza Cottage Hospital</span>
                 </div>
                 <p class="font-body text-body-md text-pale-blue max-w-sm">Modern hospital care, diagnostics, and digital
                     patient management serving Kitui and beyond.</p>

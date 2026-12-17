@@ -13,19 +13,36 @@
             theme: {
                 extend: {
                     colors: {
-                        'deep-navy': '#0A2540',
-                        'royal-blue': '#1D4ED8',
-                        'cerulean-blue': '#2563EB',
-                        'sky-blue': '#60A5FA',
-                        'ice-blue': '#EFF6FF',
-                        'pale-blue': '#93C5FD',
-                        'surface': '#FFFFFF',
+                        'deep-navy': '#1A365D',
+                        'royal-blue': '#2B6CB0',
+                        'cerulean-blue': '#3182CE',
+                        'sky-blue': '#63B3ED',
+                        'ice-blue': '#FAF6F0',
+                        'ice-blue-border': '#E2D9CE',
+                        'pale-blue': '#BEE3F8',
+                        'accent-red': '#C83228',
+                        'accent-red-hover': '#A8261E',
+                        'accent-red-soft': '#FDF2F2',
+                        'accent-red-border': '#F5C2C0',
+                        'primary': '#2B6CB0',
                         'on-primary': '#FFFFFF',
+                        'primary-hover': '#C83228',
+                        'primary-container': '#EBF4FF',
+                        'on-primary-container': '#1A365D',
+                        'secondary': '#1A365D',
                         'on-secondary': '#FFFFFF',
-                        'on-surface-variant': '#334E68',
-                        'outline': '#DBEAFE',
-                        'outline-strong': '#93C5FD',
-                        'primary-container': '#DBEAFE',
+                        'surface': '#FFFFFF',
+                        'on-surface': '#1A365D',
+                        'on-surface-variant': '#3D4F63',
+                        'surface-container-low': '#FAF6F0',
+                        'surface-container': '#EFE8DE',
+                        'background': '#FFFFFF',
+                        'on-background': '#1A365D',
+                        'outline': '#E2D9CE',
+                        'outline-strong': '#90CDF4',
+                        'outline-navy': '#1A365D',
+                        'alert-surface': '#FDF2F2',
+                        'on-alert-surface': '#8B1E17',
                     },
                     borderRadius: {
                         'control': '8px',
@@ -66,14 +83,15 @@
     <header class="sticky top-0 z-40 border-b border-outline bg-surface">
         <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
             <a href="index.html"
-                class="flex items-center gap-3 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue">
-                <span class="flex h-10 w-10 items-center justify-center rounded-control bg-royal-blue text-on-primary">
-                    <i data-lucide="heart-pulse" class="h-5 w-5" aria-hidden="true"></i>
-                </span>
-                <span class="flex flex-col">
-                    <span class="font-headline text-headline-sm leading-none">KwaVonza</span>
-                    <span class="font-body text-body-sm text-on-surface-variant">Medical Center</span>
-                </span>
+                class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue rounded-control">
+                <div class="w-12 h-12 rounded-control flex items-center justify-center shrink-0">
+                    <img src="/D120_1685_2024/images/logo.jpeg" alt="logo">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-headline text-headline-sm text-deep-navy leading-none"
+                        data-design-text-token="headline-sm">KwaVonza</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Cottage Hospital Limited</span>
+                </div>
             </a>
 
             <nav aria-label="Primary navigation" class="hidden items-center gap-8 md:flex">
@@ -94,7 +112,7 @@
                     <span>Login</span>
                 </a>
                 <a href="register.html"
-                    class="inline-flex items-center gap-2 rounded-control bg-royal-blue px-4 py-2 font-label text-label-lg text-on-primary transition-colors duration-state-change hover:bg-cerulean-blue">
+                    class="inline-flex items-center gap-2 rounded-control bg-royal-blue px-4 py-2 font-label text-label-lg text-on-primary transition-colors duration-state-change hover:bg-cerulean-blue border-b-2 border-accent-red">
                     <i data-lucide="user-plus" class="h-4 w-4" aria-hidden="true"></i>
                     <span>Register</span>
                 </a>
@@ -126,7 +144,7 @@
                 <a href="login.html"
                     class="inline-flex items-center justify-center rounded-control border border-royal-blue py-2.5 font-label text-label-lg text-royal-blue">Login</a>
                 <a href="register.html"
-                    class="inline-flex items-center justify-center rounded-control bg-royal-blue py-2.5 font-label text-label-lg text-on-primary">Register</a>
+                    class="inline-flex items-center justify-center rounded-control bg-royal-blue py-2.5 font-label text-label-lg text-on-primary border-b-2 border-accent-red">Register</a>
             </div>
         </div>
     </header>
@@ -230,10 +248,10 @@
                         <div class="flex flex-col gap-3 border-t border-outline pt-5 sm:flex-row sm:items-center sm:justify-between">
                             <p class="max-w-md font-body text-body-sm text-on-surface-variant">
                                 This form is for appointment requests only. For emergencies, call
-                                <a href="tel:+254711999000" class="font-label text-royal-blue underline">+254 711 999 000</a>.
+                                <a href="tel:+254711999000" class="font-label text-accent-red font-semibold underline">+254 112 613051</a>.
                             </p>
                             <button type="submit"
-                                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-control bg-royal-blue px-6 py-3 font-label text-label-lg text-on-primary transition-colors duration-state-change hover:bg-cerulean-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue focus-visible:ring-offset-2">
+                                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-control bg-royal-blue px-6 py-3 font-label text-label-lg text-on-primary transition-colors duration-state-change hover:bg-cerulean-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue focus-visible:ring-offset-2 border-b-2 border-accent-red">
                                 <i data-lucide="calendar-plus" class="h-4 w-4" aria-hidden="true"></i>
                                 Request appointment
                             </button>
@@ -243,7 +261,7 @@
 
                 <aside aria-labelledby="booking-help-title" class="flex flex-col gap-6 lg:col-span-4">
                     <section class="rounded-card border border-outline bg-surface p-6 shadow-sm">
-                        <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-control bg-ice-blue text-royal-blue">
+                        <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-control bg-accent-red-soft border border-accent-red-border text-accent-red">
                             <i data-lucide="clipboard-check" class="h-5 w-5" aria-hidden="true"></i>
                         </div>
                         <h2 id="booking-help-title" class="font-headline text-headline-sm">What happens next?</h2>
@@ -255,6 +273,10 @@
                             <li class="flex items-start gap-3">
                                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-container font-label text-label-md text-deep-navy">2</span>
                                 <span class="font-body text-body-md text-on-surface-variant">Our care team will contact you to confirm availability.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-red-soft font-label text-label-md text-accent-red">3</span>
+                                <span class="font-body text-body-md text-on-surface-variant">Bring your National ID, SHA card, and any prior lab or imaging reports to reception.</span>
                             </li>
                             <li class="flex items-start gap-3">
                                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-container font-label text-label-md text-deep-navy">3</span>
@@ -271,7 +293,7 @@
                         <a href="tel:+254700412800"
                             class="mt-4 inline-flex items-center gap-2 font-label text-label-lg text-royal-blue hover:text-cerulean-blue">
                             <i data-lucide="phone" class="h-4 w-4" aria-hidden="true"></i>
-                            +254 700 412 800
+                            +254 112 613051
                         </a>
                         <p class="mt-3 font-body text-body-sm text-on-surface-variant">Outpatient services: Monday–Saturday, 7:00 AM–8:00 PM.</p>
                     </section>
@@ -280,15 +302,46 @@
         </div>
     </main>
 
-    <footer class="bg-deep-navy py-8 text-on-secondary">
-        <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-            <a href="index.html" class="inline-flex items-center gap-3">
-                <span class="flex h-9 w-9 items-center justify-center rounded-control bg-royal-blue">
-                    <i data-lucide="heart-pulse" class="h-5 w-5" aria-hidden="true"></i>
-                </span>
-                <span class="font-headline text-title-md text-on-primary">KwaVonza Medical Center</span>
-            </a>
-            <p class="font-body text-body-sm text-pale-blue">© 2026 KwaVonza Hospital Management System.</p>
+    <!-- Unified Footer -->
+    <footer class="bg-deep-navy text-on-secondary py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+            <div class="md:col-span-5 flex flex-col gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-control flex items-center justify-center">
+                        <img src="/D120_1685_2024/images/logo.jpeg" alt="logo">
+                    </div>
+                    <span class="font-headline text-headline-sm text-on-primary">KwaVonza Cottage Hospital</span>
+                </div>
+                <p class="font-body text-body-md text-pale-blue max-w-sm">Modern hospital care, diagnostics, and digital
+                    patient management serving Kitui and beyond.</p>
+            </div>
+            <div class="md:col-span-3 flex flex-col gap-2">
+                <h3 class="font-title text-title-md text-on-primary mb-1">Quick Links</h3>
+                <a href="index.html" class="font-body text-body-md text-pale-blue hover:text-on-primary">Home</a>
+                <a href="services.html" class="font-body text-body-md text-pale-blue hover:text-on-primary">Services</a>
+                <a href="contacts.html" class="font-body text-body-md text-pale-blue hover:text-on-primary">Contacts</a>
+                <a href="login.html" class="font-body text-body-md text-pale-blue hover:text-on-primary">Patient Portal</a>
+            </div>
+            <div class="md:col-span-4 flex flex-col gap-2">
+                <h3 class="font-title text-title-md text-on-primary mb-1">Emergency &amp; Contact</h3>
+                <p class="font-body text-body-md text-pale-blue flex items-center gap-2">
+                    <i data-lucide="phone" class="w-4 h-4 text-sky-blue" aria-hidden="true"></i>
+                    <span class="tabular-nums">+254 700 412 800</span>
+                </p>
+                <p class="font-body text-body-md text-pale-blue flex items-center gap-2">
+                    <i data-lucide="mail" class="w-4 h-4 text-sky-blue" aria-hidden="true"></i>
+                    <span>care@kwavonza.org</span>
+                </p>
+                <p class="font-body text-body-md text-pale-blue flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-sky-blue" aria-hidden="true"></i>
+                    <span>KwaVonza Road, Kitui County</span>
+                </p>
+            </div>
+        </div>
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-royal-blue/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="font-body text-body-sm text-pale-blue">© 2026 KwaVonza Hospital Management System. All rights
+                reserved.</p>
         </div>
     </footer>
 
