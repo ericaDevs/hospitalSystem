@@ -20,13 +20,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 const result = await response.json();
                 if (result.success) {
                     confirmBox.removeAttribute('hidden');
+                    confirmBox.classList.remove('hidden');
                     form.reset();
                 } else {
-                    alert("Could not save your appointment!");
+                    alert(result.error || "Could not save your appointment!");
                 }
             }
 
             catch (error) {
+                console.error('Appointment request failed:', error);
                 alert("Network error, please try again!")
             }
         });
