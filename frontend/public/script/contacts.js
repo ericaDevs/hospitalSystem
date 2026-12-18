@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const formData = new FormData(form);
 
             try {
-                const reponse = await fetch('/D120_1685_2024/api/contacts.php', {
+                const response = await fetch('/D120_1685_2024/api/contact.php', {
                     method: 'POST',
                     body: formData,
                 });

@@ -1,9 +1,9 @@
 <?php
     header('Content-Type: application/json');
-    require_once _DIR_ . '/../config/database.php';
+    require_once __DIR__ . '/../config/database.php';
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        http_reponse_code(405);
+        http_response_code(405);
         echo json_encode(['success' => false, 'error' => 'method not allowed']);
         exit;
     }
@@ -11,16 +11,16 @@
     $fullName = trim($_POST['full_name'] ?? '');
     $email = trim($_POST['email_address'] ?? '');
     $subject = trim($_POST['subject'] ?? '');
-    $message = trimt($_POST['message' ?? '']);
+    $message = trim($_POST['message' ?? '']);
 
-    if ($fullname === '' || $email === '' || $subject === '' || $message === '') {
+    if ($fullName === '' || $email === '' || $subject === '' || $message === '') {
         http_response_code(400);
         echo json_encode(['success' => false, 'error' => 'All fields are required!']);
         exit;
     }
     
 
-    $save_data = $pdo -> prepapre(
+    $save_data = $pdo -> prepare(
         "INSERT INTO Contacts (full_name, email_address, subject_note, message_note)
         VALUES (:full_name, :email_address, :subject_note, :message_note)"
     );
