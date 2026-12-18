@@ -144,17 +144,11 @@
             </nav>
 
             <div class="hidden md:flex items-center gap-3">
-                <a href="login.html" data-component-id="button-secondary" data-component-type="button"
-                    data-component-variant="secondary"
-                    class="inline-flex items-center justify-center gap-2 bg-surface hover:bg-ice-blue text-royal-blue border border-royal-blue font-label px-4 py-2 rounded-control transition-colors duration-state-change">
+                <a href="login.html" data-component-id="button-primary" data-component-type="button"
+                    data-component-variant="primary"
+                    class="inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label px-4 py-2 rounded-control transition-colors duration-state-change border-b-2 border-accent-red">
                     <i data-lucide="log-in" class="w-4 h-4" aria-hidden="true"></i>
                     <span class="font-label text-label-lg" data-design-text-token="label-lg">Login</span>
-                </a>
-                <a href="register.html" data-component-id="button-primary"
-                    data-component-type="button" data-component-variant="primary"
-                    class="inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label px-4 py-2 rounded-control transition-colors duration-state-change border-b-2 border-accent-red">
-                    <i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i>
-                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Register</span>
                 </a>
             </div>
 
@@ -191,64 +185,63 @@
 
     <main class="flex-1">
         <!-- Page Header with Medical Banner Image -->
-        <section class="relative bg-deep-navy text-on-secondary overflow-hidden h-sceen flex items-center justify-center p-2">
-            <img src="/D120_1685_2024/images/hero section.jpeg"
-                alt="KwaVonza Hospital campus" class="absolute inset-0 w-full h-full object-cover opacity-30">
-            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-                <div class="max-w-2xl flex flex-col items-center text-center gap-4">
-                    <span
-                        class="inline-flex items-center gap-2 self-center bg-royal-blue text-on-primary px-3 py-1 rounded-full font-label text-label-sm">
-                        <i data-lucide="stethoscope" class="w-3.5 h-3.5" aria-hidden="true"></i>
-                        <span>Discover our services and what we do</span>
-                    </span>
-                    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary"
-                        data-design-text-token="display-lg">Medical Services &amp; Specialties</h1>
-                    <span class="inline-flex items-center gap-1.5 self-start bg-accent-red text-on-primary px-3 py-1 rounded-full font-label text-label-sm">
-                        <i data-lucide="heart-pulse" class="w-3.5 h-3.5" aria-hidden="true"></i>
-                        SHA &amp; KHA Accredited • 24/7 Clinical Care
-                    </span>
-                    <p class="font-body text-body-lg text-pale-blue">Explore our accredited hospital departments and
-                        book an appointment directly with a specialist.</p>
+        <header class="w-full h-screen flex flex-col items-center justify-center m-auto">
+            <section class="relative w-full h-full bg-deep-navy text-on-secondary overflow-hidden h-sceen flex items-center justify-center p-2">
+                <img src="/D120_1685_2024/images/hero section.jpeg" alt="KwaVonza Hospital campus"
+                    class="absolute inset-0 w-full h-full object-cover opacity-30">
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                    <div class="max-w-2xl flex flex-col items-center text-center gap-4">
+                        <span
+                            class="inline-flex items-center gap-1.5 self-center bg-accent-red text-on-primary px-3 py-1 rounded-full font-label text-label-sm">
+                            <i data-lucide="heart-pulse" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                            SHA &amp; KHA Accredited • 24/7 Clinical Care
+                        </span>
+                        <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary"
+                            data-design-text-token="display-lg">Medical Services &amp; Specialties</h1>
+                        <p class="font-body text-body-lg text-pale-blue">Explore our accredited hospital departments and
+                            book an appointment directly with a specialist.</p>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+            
+            <!-- Search & Filter Bar -->
+            <section class="bg-ice-blue w-full h-full border-b border-outline py-6">
+                <div
+                    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+                    <div class="relative flex-1 max-w-md">
+                        <i data-lucide="search"
+                            class="w-4 h-4 text-royal-blue absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                            aria-hidden="true"></i>
+                        <input id="service-search" type="search" placeholder="Search services or departments..."
+                            class="w-full rounded-control border border-outline-strong bg-surface pl-10 pr-4 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by department">
+                        <button type="button" data-filter="all"
+                            class="filter-pill px-3.5 py-2 rounded-control font-label text-label-md bg-royal-blue text-on-primary transition-colors duration-state-change">All
+                            Departments</button>
+                        <button type="button" data-filter="specialty"
+                            class="filter-pill px-3.5 py-2 rounded-control font-label text-label-md bg-surface text-deep-navy border border-outline-strong hover:bg-primary-container transition-colors duration-state-change">Specialty
+                            Care</button>
+                        <button type="button" data-filter="diagnostics"
+                            class="filter-pill px-3.5 py-2 rounded-control font-label text-label-md bg-surface text-deep-navy border border-outline-strong hover:bg-primary-container transition-colors duration-state-change">Diagnostics</button>
+                        <button type="button" data-filter="urgent"
+                            class="filter-pill px-3.5 py-2 rounded-control font-label text-label-md bg-surface text-deep-navy border border-outline-strong hover:bg-primary-container transition-colors duration-state-change">Urgent
+                            &amp; Primary</button>
+                    </div>
+                </div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 pt-3 border-t border-outline">
+                    <p class="font-body text-body-sm text-on-surface-variant">
+                        <span class="font-label w-[75%] text-accent-red font-semibold">On-Site Care:</span>
+                        Outpatient consultations, maternity &amp; antenatal clinics, ultrasound imaging, laboratory diagnostics, and
+                        surgical theatre services are all available at Kwa Vonza Cottage Hospital (Esther House).
+                    </p>
+                </div>
+            </section>
+        </header>
+        
 
-        <!-- Search & Filter Bar -->
-        <section class="bg-ice-blue border-b border-outline py-6">
-            <div
-                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-                <div class="relative flex-1 max-w-md">
-                    <i data-lucide="search"
-                        class="w-4 h-4 text-royal-blue absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                        aria-hidden="true"></i>
-                    <input id="service-search" type="search" placeholder="Search services or departments..."
-                        class="w-full rounded-control border border-outline-strong bg-surface pl-10 pr-4 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
-                </div>
-                <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by department">
-                    <button type="button" data-filter="all"
-                        class="filter-pill px-3.5 py-2 rounded-control font-label text-label-md bg-royal-blue text-on-primary transition-colors duration-state-change">All
-                        Departments</button>
-                    <button type="button" data-filter="specialty"
-                        class="filter-pill px-3.5 py-2 rounded-control font-label text-label-md bg-surface text-deep-navy border border-outline-strong hover:bg-primary-container transition-colors duration-state-change">Specialty
-                        Care</button>
-                    <button type="button" data-filter="diagnostics"
-                        class="filter-pill px-3.5 py-2 rounded-control font-label text-label-md bg-surface text-deep-navy border border-outline-strong hover:bg-primary-container transition-colors duration-state-change">Diagnostics</button>
-                    <button type="button" data-filter="urgent"
-                        class="filter-pill px-3.5 py-2 rounded-control font-label text-label-md bg-surface text-deep-navy border border-outline-strong hover:bg-primary-container transition-colors duration-state-change">Urgent
-                        &amp; Primary</button>
-                </div>
-            </div>
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 pt-3 border-t border-outline">
-                <p class="font-body text-body-sm text-on-surface-variant">
-                    <span class="font-label text-accent-red font-semibold">On-Site Care:</span>
-                    Outpatient consultations, maternity &amp; antenatal clinics, ultrasound imaging, laboratory diagnostics, and surgical theatre services are all available at Kwa Vonza Cottage Hospital (Esther House).
-                </p>
-            </div>
-            <div class="hidden">
-                <div>
-                </div>
-            </div>
-        </section>
+
+
 
         <!-- 3-Column Service Cards Grid -->
         <section class="py-12 lg:py-16 bg-surface">

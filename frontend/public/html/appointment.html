@@ -105,16 +105,12 @@
                     class="border-b-2 border-royal-blue py-1 font-label text-label-lg text-royal-blue">Appointments</a>
             </nav>
 
-            <div class="hidden items-center gap-3 md:flex">
-                <a href="login.html"
-                    class="inline-flex items-center gap-2 rounded-control border border-royal-blue bg-surface px-4 py-2 font-label text-label-lg text-royal-blue transition-colors duration-state-change hover:bg-ice-blue">
-                    <i data-lucide="log-in" class="h-4 w-4" aria-hidden="true"></i>
-                    <span>Login</span>
-                </a>
-                <a href="register.html"
-                    class="inline-flex items-center gap-2 rounded-control bg-royal-blue px-4 py-2 font-label text-label-lg text-on-primary transition-colors duration-state-change hover:bg-cerulean-blue border-b-2 border-accent-red">
-                    <i data-lucide="user-plus" class="h-4 w-4" aria-hidden="true"></i>
-                    <span>Register</span>
+            <div class="hidden md:flex items-center gap-3">
+                <a href="login.html" data-component-id="button-primary" data-component-type="button"
+                    data-component-variant="primary"
+                    class="inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label px-4 py-2 rounded-control transition-colors duration-state-change border-b-2 border-accent-red">
+                    <i data-lucide="log-in" class="w-4 h-4" aria-hidden="true"></i>
+                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Login</span>
                 </a>
             </div>
 
