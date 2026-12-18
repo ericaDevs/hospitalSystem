@@ -168,7 +168,7 @@
                         </p>
                     </div>
 
-                    <form id="appointment-form" class="flex flex-col gap-5 p-6 sm:p-8">
+                    <form method="POST" id="appointment-form" class="flex flex-col gap-5 p-6 sm:p-8">
                         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                             <label for="patient-name" class="flex flex-col gap-1.5">
                                 <span class="font-label text-label-md">Full name <span class="text-royal-blue" aria-hidden="true">*</span></span>
@@ -236,9 +236,12 @@
                                 class="w-full resize-y rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:outline-none focus:ring-2 focus:ring-sky-blue/40"></textarea>
                         </label>
 
-                        <div id="appointment-demo-notice" hidden role="status" aria-live="polite"
-                            class="rounded-control border border-outline-strong bg-ice-blue p-4 font-body text-body-md text-deep-navy">
-                            This page is a frontend demo and is not connected to a booking system. Your appointment request has not been sent or saved.
+                        <div id="appointment-confirmation" hidden
+                            class="bg-ice-blue border border-royal-blue rounded-control p-4 flex items-center gap-3 text-deep-navy">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-royal-blue shrink-0" aria-hidden="true"></i>
+                            <span class="font-body text-body-md">
+                                Thank you. Your appointment has been logged with KwaVonza, we'll contacts you soon.
+                            </span>
                         </div>
 
                         <div class="flex flex-col gap-3 border-t border-outline pt-5 sm:flex-row sm:items-center sm:justify-between">
