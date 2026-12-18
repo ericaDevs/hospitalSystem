@@ -9,8 +9,8 @@ CREATE TABLE Users (
     gender VARCHAR(8) NOT NULL,
     phone VARCHAR(10) NOT NULL,
     hash_password VARCHAR(255) NOT NULL,
-    date_of_birth DATE NOT NULL,
-)
+    date_of_birth DATE NOT NULL
+);
 
 
 CREATE TABLE Appointments (
@@ -21,8 +21,8 @@ CREATE TABLE Appointments (
     services ENUM("General consultation", "Cardiology", "Pediatrics", "Orthopedics", "Diagonistic & Lab" ) DEFAULT "General consultation",
     appointment_date DATE NOT NULL,  
     appointment_time VARCHAR(20) NOT NULL,
-    notes TEXT,
-)
+    notes TEXT
+);
 
 
 CREATE TABLE Contacts (
@@ -31,13 +31,13 @@ CREATE TABLE Contacts (
     email_address VARCHAR(150) NOT NULL,
     subject_note VARCHAR(120) NOT NULL,
     message_note TEXT NOT NULL
-)
+);
 
 
 CREATE TABLE Patients (
     id VARCHAR(5) NOT NULL UNIQUE,
     full_name VARCHAR(150) NOT NULL,
-    department ENUM("General consultation", "Cardiology", "Pediatrics", "Orthopedics", "Diagonistic & Lab" ) DEFAULT "General consultation",,
+    department ENUM("General consultation", "Cardiology", "Pediatrics", "Orthopedics", "Diagonistic & Lab" ) DEFAULT "General consultation",
     assigned_doctor VARCHAR(120) NOT NULL,
     patient_status ENUM("impatient", "outpatient", "emergency")
-)
+);
