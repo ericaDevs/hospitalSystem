@@ -291,19 +291,19 @@
                     <p class="font-body text-body-md text-on-surface-variant mb-6">Our care coordinators respond to
                         non-urgent inquiries within 2 business hours.</p>
 
-                    <form id="contact-form" class="flex flex-col gap-5">
+                    <form method="POST" action"" id="contact-form" class="flex flex-col gap-5">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <label class="flex flex-col gap-1.5">
                                 <span class="font-label text-label-md text-deep-navy"
                                     data-design-text-token="label-md">Full Name</span>
-                                <input type="text" required placeholder="Grace Mutua"
+                                <input type="text" name="full_name" required placeholder="Grace Mutua"
                                     class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
                             </label>
 
                             <label class="flex flex-col gap-1.5">
                                 <span class="font-label text-label-md text-deep-navy"
                                     data-design-text-token="label-md">Email Address</span>
-                                <input type="email" required placeholder="grace.mutua@example.org"
+                                <input type="email" name="email_address" required placeholder="grace.mutua@example.org"
                                     class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
                             </label>
                         </div>
@@ -311,14 +311,14 @@
                         <label class="flex flex-col gap-1.5">
                             <span class="font-label text-label-md text-deep-navy"
                                 data-design-text-token="label-md">Subject</span>
-                            <input type="text" required placeholder="Cardiology referral or insurance inquiry"
+                            <input type="text" name="subject" required placeholder="Cardiology referral or insurance inquiry"
                                 class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
                         </label>
 
                         <label class="flex flex-col gap-1.5">
                             <span class="font-label text-label-md text-deep-navy"
                                 data-design-text-token="label-md">Message</span>
-                            <textarea rows="5" required placeholder="Share your question or preferred callback time..."
+                            <textarea rows="5" required name="message" placeholder="Share your question or preferred callback time..."
                                 class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none"></textarea>
                         </label>
 
