@@ -217,16 +217,31 @@
 
             <!-- Summary Cards -->
             <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="bg-surface border border-outline rounded-card p-5 shadow-sm">
-                    <p class="font-label text-label-sm text-on-surface-variant">Total Requests</p>
+                <div class="bg-surface border-l-4 border-royal-blue rounded-card p-4 shadow-sm">
+                    <div class="flex items-center justify-between gap-3">
+                        <p class="font-label text-label-sm text-on-surface-variant">Total Requests</p>
+                        <div class="w-8 h-8 rounded-control bg-ice-blue flex items-center justify-center text-royal-blue">
+                            <i data-lucide="calendar-days" class="w-4 h-4" aria-hidden="true"></i>
+                        </div>
+                    </div>
                     <p class="font-headline text-headline-md text-deep-navy mt-1" id="stat-total-appointments">0</p>
                 </div>
-                <div class="bg-surface border border-outline rounded-card p-5 shadow-sm">
-                    <p class="font-label text-label-sm text-on-surface-variant">Today's Visits</p>
+                <div class="bg-surface border-l-4 border-royal-blue rounded-card p-4 shadow-sm">
+                    <div class="flex items-center justify-between gap-3">
+                        <p class="font-label text-label-sm text-on-surface-variant">Today's Visits</p>
+                        <div class="w-8 h-8 rounded-control bg-ice-blue flex items-center justify-center text-royal-blue">
+                            <i data-lucide="calendar-check" class="w-4 h-4" aria-hidden="true"></i>
+                        </div>
+                    </div>
                     <p class="font-headline text-headline-md text-royal-blue mt-1" id="stat-today-appointments">0</p>
                 </div>
-                <div class="bg-surface border border-outline rounded-card p-5 shadow-sm">
-                    <p class="font-label text-label-sm text-on-surface-variant">Pending Review</p>
+                <div class="bg-surface border-l-4 border-accent-red rounded-card p-4 shadow-sm">
+                    <div class="flex items-center justify-between gap-3">
+                        <p class="font-label text-label-sm text-on-surface-variant">Pending Review</p>
+                        <div class="w-8 h-8 rounded-control bg-accent-red-soft flex items-center justify-center text-accent-red">
+                            <i data-lucide="clock-3" class="w-4 h-4" aria-hidden="true"></i>
+                        </div>
+                    </div>
                     <p class="font-headline text-headline-md text-accent-red mt-1" id="stat-pending-appointments">0</p>
                 </div>
             </section>

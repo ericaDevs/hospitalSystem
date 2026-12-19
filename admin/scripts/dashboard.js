@@ -127,14 +127,22 @@ document.addEventListener('DOMContentLoaded', () => {
     if (gSearch) gSearch.addEventListener('input', (e) => filterTables(e.target.value));
 
 
-    // LOGOUT FUNCTION
-    const logoutButton = document.getElementById("logout-btn");
-    if (logoutButton) {
+    document.querySelectorAll('.logout-trigger').forEach((logoutButton) => {
         logoutButton.addEventListener('click', async () => {
-            await fetch('D120_1685_2024/api/logout.php', {
-                method: 'POST'
-            })
-            window.location.href = '/D120_1685_2024/frontend/public/html/login.html';
+            logoutButton.disabled = true;
+            try {
+                const response = await fetch('../../api/logout.php', { method: 'POST' });
+                if (!response.ok) throw new Error(`Logout failed with status ${response.status}`);
+
+                const result = await response.json();
+                if (!result.success) throw new Error('Logout endpoint did not confirm sign out');
+
+                window.location.href = '../../public/html/login.html';
+            } catch (error) {
+                console.error('Unable to sign out:', error);
+                logoutButton.disabled = false;
+                alert('Unable to sign out. Please try again.');
+            }
         });
-    }
+    });
 });
