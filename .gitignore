@@ -1,2 +1,4 @@
-./config/.env
-./config/database.php
+.env
+.env.*
+!.env.example
+/config/.env

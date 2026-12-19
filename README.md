@@ -1,30 +1,24 @@
 # KwaVonza Hospital Management System
 
-<<<<<<< HEAD
-KwaVonza is a static HTML, CSS, and JavaScript prototype for a hospital management system. It keeps one dashboard: the admin overview, where the admin can review patient and appointment records, search them, add linked records, and remove records.
-=======
-KwaVonza is a hospital management system project. The repository contains a static HTML/CSS/JavaScript frontend for public hospital information, patient access, and administration. The backend is built by PHP and MySQL.
->>>>>>> d3c0da20c8477b9f810660133ffb7e7b6df07ed2
+KwaVonza is a hospital management system with public pages, an admin overview, PHP API endpoints, and a MySQL database.
 
 ## Project structure
 
 ```text
 .
-├── backend/                         # Empty; no backend is included
-├── frontend/
-│   ├── public/
-│   │   ├── html/                    # Public information and account pages
-│   │   └── script/
-│   │       └── scripts.js           # Public-page interaction handlers
-│   └── dashboard/
-│       ├── admin/
-│       │   └── overview.html        # The single admin dashboard
-│       └── scripts/
-│           └── dashboard.js         # Admin dashboard interactions
-└── README.md
+├── admin/
+│   ├── html/overview.html           # Admin overview
+│   └── scripts/dashboard.js         # Admin interactions
+├── api/                             # PHP API endpoints
+├── config/database.php              # Database connection
+├── database/hospital.sql            # Database schema
+├── images/                          # Shared images
+└── public/
+    ├── html/                        # Public information and account pages
+    └── script/                      # Public-page interaction handlers
 ```
 
-The public hospital pages and account screens remain separate from the dashboard. Existing navigation links have not been changed.
+Public pages and account screens are separate from the admin overview. Database connection values can be supplied through `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` environment variables.
 
 ## Dashboard features
 
@@ -36,8 +30,8 @@ The public hospital pages and account screens remain separate from the dashboard
 
 ## Current implementation status
 
-This is a front-end demonstration only. Dashboard changes are held in the browser page and do not persist. There is no PHP application, MySQL database, authentication, or server-side validation in the repository.
+The admin overview is a browser-side demonstration; its displayed changes do not persist. The API endpoints use PHP and MySQL for public account and appointment operations.
 
 ## Running the frontend
 
-Open `frontend/public/html/index.html` or `frontend/dashboard/admin/overview.html` in a browser. For local development, serve the project through a web server rather than relying on `file://` URLs.
+Serve the project through a PHP-enabled web server (such as XAMPP) and open `public/html/index.html` or `admin/html/overview.html`. Configure the database environment variables for the API endpoints. Opening pages through `file://` is not supported.

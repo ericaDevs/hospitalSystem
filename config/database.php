@@ -1,8 +1,8 @@
 <?php
-    $host = 'localhost';
-    $db   = 'kwavonza_cottage_hospital';
-    $user = 'root';
-    $pass = '';
+    $host = getenv('DB_HOST') ?: 'localhost';
+    $db   = getenv('DB_NAME') ?: 'kwavonza_cottage_hospital';
+    $user = getenv('DB_USER') ?: 'root';
+    $pass = getenv('DB_PASSWORD') ?: '';
     $charset = 'utf8mb4';
 
     $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
