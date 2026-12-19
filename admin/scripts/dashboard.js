@@ -53,8 +53,10 @@ function requestDelete(btn) {
     rowToDelete = btn.closest('tr');
     document.getElementById('delete-confirm-modal').showModal();
 }
+
 document.addEventListener('DOMContentLoaded', () => {
     if (window.lucide) lucide.createIcons();
+
     const openMenu = document.getElementById('dash-menu-open');
     const closeMenu = document.getElementById('dash-menu-close');
     const mobileDrawer = document.getElementById('dash-mobile-drawer');
@@ -123,4 +125,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const gSearch = document.getElementById('global-admin-search');
     if (tSearch) tSearch.addEventListener('input', (e) => filterTables(e.target.value));
     if (gSearch) gSearch.addEventListener('input', (e) => filterTables(e.target.value));
+
+
+    // LOGOUT FUNCTION
+    const logoutButton = document.getElementById("logout-btn");
+    if (logoutButton) {
+        logoutButton.addEventListener('click', async () => {
+            await fetch('D120_1685_2024/api/logout.php', {
+                method: 'POST'
+            })
+            window.location.href = '/D120_1685_2024/frontend/public/html/login.html';
+        });
+    }
 });
