@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     window.location.href='login.html';
                 } 
                 else {
-                    alert(result.error || "Regsitration failed!");
+                    alert(result.error || "Registration failed!");
                 }
             }
 

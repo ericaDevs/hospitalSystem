@@ -28,6 +28,8 @@
         exit;
     }
 
+    $hash_password = password_hash($password, PASSWORD_DEFAULT);
+
     try {
         $save_data = $pdo->prepare(
             "INSERT INTO Users (full_name, email_address, gender, phone, hash_password, date_of_birth)
@@ -35,10 +37,10 @@
         );
 
         $save_data->execute([
-            ':full_name' => $full_name,
-            ':email_address' => $email_address,
+            ':full_name' => $fullname,
+            ':email_address' => $email,
             ':phone' => $phone,
-            ':date_of_birth' => $date_of_birth,
+            ':date_of_birth' => $dob,
             ':gender' => $gender,
             ':hash_password' => $hash_password,
         ]);
