@@ -166,7 +166,7 @@
                     <label class="flex flex-col gap-1.5">
                         <span class="font-label text-label-md text-deep-navy" data-design-text-token="label-md">Full
                             Name</span>
-                        <input type="text" required placeholder="Grace Mutua"
+                        <input type="text" name="full_name" required placeholder="Enter your full name"
                             class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
                     </label>
 
@@ -174,14 +174,14 @@
                         <label class="flex flex-col gap-1.5">
                             <span class="font-label text-label-md text-deep-navy"
                                 data-design-text-token="label-md">Email Address</span>
-                            <input type="email" required placeholder="grace.mutua@example.org"
+                            <input type="email" name="email_address" required placeholder="e.g example@gmail.com"
                                 class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
                         </label>
 
                         <label class="flex flex-col gap-1.5">
                             <span class="font-label text-label-md text-deep-navy"
                                 data-design-text-token="label-md">Phone Number</span>
-                            <input type="tel" required placeholder="+254 712 345 678"
+                            <input type="tel" name="phone" required placeholder="+254 712 345 678"
                                 class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
                         </label>
                     </div>
@@ -190,14 +190,14 @@
                         <label class="flex flex-col gap-1.5">
                             <span class="font-label text-label-md text-deep-navy" data-design-text-token="label-md">Date
                                 of Birth</span>
-                            <input type="date" required
+                            <input type="date" name="date_of_birth" required
                                 class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
                         </label>
 
                         <label class="flex flex-col gap-1.5">
                             <span class="font-label text-label-md text-deep-navy"
                                 data-design-text-token="label-md">Gender</span>
-                            <select required
+                            <select required name="gender"
                                 class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
                                 <option value disabled selected>Select gender</option>
                                 <option value="female">Female</option>
@@ -211,14 +211,14 @@
                         <label class="flex flex-col gap-1.5">
                             <span class="font-label text-label-md text-deep-navy"
                                 data-design-text-token="label-md">Password</span>
-                            <input type="password" required placeholder="Create password" autocomplete="new-password"
+                            <input type="password" name="password" required placeholder="Create password" autocomplete="new-password"
                                 class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
                         </label>
 
                         <label class="flex flex-col gap-1.5">
                             <span class="font-label text-label-md text-deep-navy"
                                 data-design-text-token="label-md">Confirm Password</span>
-                            <input type="password" required placeholder="Repeat password" autocomplete="new-password"
+                            <input type="password" required name="confirm_password" placeholder="Repeat password" autocomplete="new-password"
                                 class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
                         </label>
                     </div>
