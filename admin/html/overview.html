@@ -113,52 +113,58 @@
 <body class="bg-ice-blue text-on-surface font-body min-h-[1024px] flex flex-col lg:flex-row"
     data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- Deep Navy Left Sidebar (Desktop) -->
+    <!-- Sticky Left Sidebar (Desktop) -->
     <aside id="sidebar"
-        class="hidden lg:flex lg:w-64 bg-deep-navy text-on-secondary shrink-0 flex-col justify-between p-6 h-screen sticky top-0 left-0 z-30"
-        data-stitch-vh="min-h-[1024px]===min-h-screen">
+        class="hidden lg:flex lg:w-64 bg-deep-navy text-on-secondary shrink-0 flex-col justify-between p-6 h-screen sticky top-0 left-0 z-30">
         <div class="flex flex-col gap-8">
-            <a href="../public/html/index.html" class="flex items-center gap-3">
-                <div
-                    class="w-12 h-12 rounded-control flex items-center justify-center shrink-0">
+            <!-- Brand -->
+            <a href="/D120_1685_2024/" class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-control flex items-center justify-center shrink-0">
                     <img src="../../images/logo.jpeg" alt="logo">
                 </div>
                 <div class="flex flex-col">
                     <span class="font-headline text-headline-sm text-on-primary leading-none">KwaVonza</span>
-                    <span class="font-body text-body-sm text-pale-blue">Admin Portal</span>
+                    <span class="font-body text-body-sm text-pale-blue mt-1">Admin Portal</span>
                 </div>
             </a>
-
+    
+            <!-- Navigation Links -->
             <nav aria-label="Admin navigation" class="flex flex-col gap-1.5">
-                <a href="#overview"
-                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-control bg-royal-blue text-on-primary font-label text-label-lg">
+                <a href="overview.html" data-nav="overview"
+                    class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-control bg-royal-blue text-on-primary font-label text-label-lg">
                     <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
                     <span>Overview</span>
                 </a>
-                <a href="#records" onclick="switchTab(&#39;patients&#39;)"
-                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-control text-pale-blue hover:bg-royal-blue/40 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                <a href="appointments.html" data-nav="appointments"
+                    class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-control text-pale-blue hover:bg-royal-blue/40 hover:text-on-primary font-label text-label-lg transition-colors">
+                    <i data-lucide="calendar-check" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>Appointments</span>
+                </a>
+                <a href="patients.html" data-nav="patients"
+                    class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-control text-pale-blue hover:bg-royal-blue/40 hover:text-on-primary font-label text-label-lg transition-colors">
                     <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
                     <span>Patients</span>
                 </a>
-                <a href="#records" onclick="switchTab(&#39;appointments&#39;)"
-                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-control text-pale-blue hover:bg-royal-blue/40 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
-                    <i data-lucide="calendar" class="w-4 h-4" aria-hidden="true"></i>
-                    <span>Appointments</span>
-                </a>
-                <a href="" onclick="switchTab(&#39;inquiries&#39;)"
-                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-control text-pale-blue hover:bg-royal-blue/40 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
-                    <i data-lucide="circle-question-mark" class="w-4 h-4" aria-hidden="true"></i>
-                    <span>Inquiries</span>
+                <a href="contacts.html" data-nav="contacts"
+                    class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-control text-pale-blue hover:bg-royal-blue/40 hover:text-on-primary font-label text-label-lg transition-colors">
+                    <i data-lucide="mail" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>Contacts</span>
                 </a>
             </nav>
         </div>
-
-        <div class="pt-6 border-t border-royal-blue/40">
-            <a href="../../public/html/login.html"
-                class="flex items-center gap-3 px-3.5 py-2.5 rounded-control text-pale-blue hover:bg-royal-blue/40 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
-                <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
-                <span>Logout</span>
+    
+        <!-- Sidebar Footer -->
+        <div class="pt-6 border-t border-royal-blue/40 flex flex-col gap-3">
+            <a href="/D120_1685_2024/"
+                class="flex items-center gap-2.5 px-3 py-2 rounded-control text-pale-blue hover:text-on-primary hover:bg-royal-blue/30 font-label text-label-md transition-colors">
+                <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
+                <span>View Public Site</span>
             </a>
+            <button type="button" id="sidebar-logout-btn"
+                class="logout-trigger flex items-center gap-2.5 px-3 py-2 rounded-control text-pale-blue hover:text-on-primary hover:bg-accent-red/80 font-label text-label-md transition-colors text-left">
+                <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Sign Out</span>
+            </button>
         </div>
     </aside>
 
