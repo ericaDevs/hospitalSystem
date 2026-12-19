@@ -1,20 +1,8 @@
 // LOGIN PAGE
 document.addEventListener('DOMContentLoaded', () => {
     if (window.lucide) lucide.createIcons();
-    let selectedRole = 'patient';
-    const roleBtns = document.querySelectorAll('.role-btn');
-    roleBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            selectedRole = btn.getAttribute('data-role');
-            roleBtns.forEach((b) => {
-                b.classList.remove('bg-royal-blue', 'text-on-primary');
-                b.classList.add('text-deep-navy', 'hover:bg-primary-container');
-            });
-            btn.classList.add('bg-royal-blue', 'text-on-primary');
-            btn.classList.remove('text-deep-navy', 'hover:bg-primary-container');
-        });
-    });
 
+    // PASSWORD TOOGLE
     const pwdInput = document.getElementById('login-password');
     const toggleBtn = document.getElementById('toggle-password');
     if (pwdInput && toggleBtn) {
@@ -27,12 +15,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const form = document.getElementById('login-form');
     if (form) {
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (selectedRole === 'admin') {
-                window.location.href = '../kwavonza-admin-dashboard/AdminDashboard.html';
-            } else {
-                window.location.href = '../kwavonza-patient-dashboard/PatientDashboard.html';
+
+            const formData = new FormData(form);
+            formData.append('role', selectedRole);
+
+            try {
+                const response = await fetch('D120_1685_2024/api/login.php', {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                const results = await response.json();
+
+                if (results.success) {
+                    window.location.href = '/D120_1685_2024/frontend/admin/html/overview.html';
+                }
+                else {
+                    alert(results.error || "Sign in failed!");
+                }
+            }
+            catch (error) {
+                alert("Network error, please try again later!");
             }
         });
     }
