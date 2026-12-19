@@ -71,10 +71,10 @@
                     fontSize: {
                         'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
                         'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
-                        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '800' }],
                         'headline-lg-mobile': ['26px', { lineHeight: '34px', fontWeight: '700' }],
                         'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
-                        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+                        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '800' }],
                         'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
                         'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
                         'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
@@ -119,8 +119,9 @@
         data-stitch-vh="min-h-[1024px]===min-h-screen">
         <div class="flex flex-col gap-8">
             <a href="../public/html/index.html" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-control bg-royal-blue flex items-center justify-center shrink-0">
-                    <i data-lucide="heart-pulse" class="w-5 h-5 text-on-primary" aria-hidden="true"></i>
+                <div
+                    class="w-12 h-12 rounded-control flex items-center justify-center shrink-0">
+                    <img src="../../images/logo.jpeg" alt="logo">
                 </div>
                 <div class="flex flex-col">
                     <span class="font-headline text-headline-sm text-on-primary leading-none">KwaVonza</span>
@@ -144,9 +145,9 @@
                     <i data-lucide="calendar" class="w-4 h-4" aria-hidden="true"></i>
                     <span>Appointments</span>
                 </a>
-                <a href=""
+                <a href="" onclick="switchTab(&#39;inquiries&#39;)"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-control text-pale-blue hover:bg-royal-blue/40 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
-                    <i data-lucide="stethoscope" class="w-4 h-4" aria-hidden="true"></i>
+                    <i data-lucide="circle-question-mark" class="w-4 h-4" aria-hidden="true"></i>
                     <span>Inquiries</span>
                 </a>
             </nav>
@@ -212,6 +213,8 @@
                     class="px-3 py-2 rounded-control text-pale-blue hover:bg-royal-blue/40 font-label text-label-md">Patients</a>
                 <a href="#records" onclick="switchTab(&#39;appointments&#39;)"
                     class="px-3 py-2 rounded-control text-pale-blue hover:bg-royal-blue/40 font-label text-label-md">Appointments</a>
+                <a href="#records" onclick="switchTab(&#39;inquiries&#39;)"
+                    class="px-3 py-2 rounded-control text-pale-blue hover:bg-royal-blue/40 font-label text-label-md">Inquiries</a>
                 <a href="../../public/html/login.html"
                     class="px-3 py-2 rounded-control text-pale-blue hover:bg-royal-blue/40 font-label text-label-md">Logout</a>
             </nav>
@@ -220,9 +223,9 @@
         <main class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-8 max-w-7xl w-full mx-auto">
             <!-- Top KPI Summary Cards -->
             <section id="overview" aria-label="Key hospital metrics"
-                class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+                class="grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-3 gap-5 items-stretch">
                 <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
-                    class="bg-surface border border-outline rounded-card p-5 shadow-sm flex flex-col justify-between gap-3">
+                    class="bg-surface border-l-4 border-royal-blue rounded-card p-5 shadow-sm flex flex-col justify-between gap-3">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-label text-label-md text-on-surface-variant">Total Patients</span>
                         <div
@@ -235,7 +238,7 @@
                 </article>
 
                 <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
-                    class="bg-surface border border-outline rounded-card p-5 shadow-sm flex flex-col justify-between gap-3">
+                    class="bg-surface border-l-4 border-royal-blue rounded-card p-5 shadow-sm flex flex-col justify-between gap-3">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-label text-label-md text-on-surface-variant">Scheduled Appointments</span>
                         <div
@@ -248,29 +251,16 @@
                 </article>
 
                 <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
-                    class="bg-surface border border-outline rounded-card p-5 shadow-sm flex flex-col justify-between gap-3">
+                    class="bg-surface border-l-4 border-royal-blue rounded-card p-5 shadow-sm flex flex-col justify-between gap-2">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="font-label text-label-md text-on-surface-variant">Active Services</span>
+                        <span class="font-label text-label-md text-on-surface-variant">Total Inquiries</span>
                         <div
                             class="w-9 h-9 rounded-control bg-ice-blue flex items-center justify-center text-royal-blue">
-                            <i data-lucide="stethoscope" class="w-5 h-5" aria-hidden="true"></i>
+                            <i data-lucide="circle-question-mark" class="w-5 h-5" aria-hidden="true"></i>
                         </div>
                     </div>
                     <p class="font-headline text-headline-lg text-deep-navy tabular-nums">12</p>
-                    <span class="font-body text-body-sm text-on-surface-variant">All departments operational</span>
-                </article>
-
-                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
-                    class="bg-surface border border-outline rounded-card p-5 shadow-sm flex flex-col justify-between gap-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="font-label text-label-md text-on-surface-variant">Pending Requests</span>
-                        <div
-                            class="w-9 h-9 rounded-control bg-ice-blue flex items-center justify-center text-royal-blue">
-                            <i data-lucide="clipboard-list" class="w-5 h-5" aria-hidden="true"></i>
-                        </div>
-                    </div>
-                    <p class="font-headline text-headline-lg text-deep-navy tabular-nums">19</p>
-                    <span class="font-body text-body-sm text-royal-blue">Awaiting triage assignment</span>
+                    <span class="font-body text-body-sm text-royal-blue">Total inquiries received</span>
                 </article>
             </section>
 
