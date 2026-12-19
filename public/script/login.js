@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const formData = new FormData(form);
             
             try {
-                const response = await fetch('D120_1685_2024/api/login.php', {
+                const response = await fetch('/D120_1685_2024/api/login.php', {
                     method: 'POST',
                     body: formData,
                 });
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const results = await response.json();
 
                 if (results.success) {
-                    window.location.href = '/D120_1685_2024/frontend/admin/html/overview.html';
+                    window.location.href = '/D120_1685_2024/admin/html/overview.html';
                 }
                 else {
                     alert(results.error || "Sign in failed!");
