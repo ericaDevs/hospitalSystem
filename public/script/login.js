@@ -19,8 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
 
             const formData = new FormData(form);
-            formData.append('role', selectedRole);
-
+            
             try {
                 const response = await fetch('D120_1685_2024/api/login.php', {
                     method: 'POST',
