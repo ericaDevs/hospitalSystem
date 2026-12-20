@@ -9,8 +9,7 @@ CREATE TABLE Users (
     gender VARCHAR(32) NOT NULL,
     phone VARCHAR(32) NOT NULL,
     hash_password VARCHAR(255) NOT NULL,
-    date_of_birth DATE NOT NULL,
-    role ENUM('patient', 'admin') NOT NULL DEFAULT 'patient'
+    date_of_birth DATE NOT NULL
 );
 
 

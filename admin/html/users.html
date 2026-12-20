@@ -99,7 +99,7 @@
 
         <main class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div><p class="font-label text-label-sm text-accent-red uppercase tracking-wider">Directory</p><h2 class="font-headline text-headline-md text-deep-navy">Registered Users</h2><p class="font-body text-body-md text-on-surface-variant">Manage patient accounts registered with KwaVonza Cottage Hospital.</p></div>
+                <div><p class="font-label text-label-sm text-accent-red uppercase tracking-wider">Directory</p><h2 class="font-headline text-headline-md text-deep-navy">Registered Users</h2><p class="font-body text-body-md text-on-surface-variant">Manage accounts registered with KwaVonza Cottage Hospital.</p></div>
                 <button id="add-user-button" type="button" class="inline-flex items-center justify-center gap-2 bg-royal-blue hover:bg-cerulean-blue text-on-primary font-label text-label-md px-4 py-2.5 rounded-control transition-colors border-b-2 border-accent-red"><i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i><span>Add User</span></button>
             </div>
 
@@ -217,7 +217,7 @@
                     console.error('Unable to load users:', error);
                     document.getElementById('stat-total-users').textContent = '-';
                     document.getElementById('stat-table-users').textContent = '-';
-                    tableBody.innerHTML = '<tr><td colspan="6" class="py-8 px-4 text-center text-accent-red">Unable to load users. Check your access and try again.</td></tr>';
+                    tableBody.innerHTML = '<tr><td colspan="6" class="py-8 px-4 text-center text-accent-red">Unable to load users. Sign in and try again.</td></tr>';
                 }
             }
 

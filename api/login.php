@@ -18,7 +18,7 @@
         exit;
     }
 
-    $stmt = $pdo->prepare("SELECT id, full_name, email_address, hash_password, role FROM Users WHERE email_address = :email LIMIT 1");
+    $stmt = $pdo->prepare("SELECT id, full_name, email_address, hash_password FROM Users WHERE email_address = :email LIMIT 1");
     $stmt->execute([':email' => $email]);
     $user = $stmt->fetch();
 
@@ -31,7 +31,6 @@
     $_SESSION['user_id']   = $user['id'];
     $_SESSION['full_name'] = $user['full_name'];
     $_SESSION['email']     = $user['email_address'];
-    $_SESSION['role']      = $user['role'];
 
     
     echo json_encode([

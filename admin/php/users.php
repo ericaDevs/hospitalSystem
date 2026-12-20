@@ -3,9 +3,9 @@ session_start();
 header('Content-Type: application/json');
 require_once __DIR__ . '/../../config/database.php';
 
-if (($_SESSION['role'] ?? '') !== 'admin' || empty($_SESSION['user_id'])) {
-    http_response_code(403);
-    echo json_encode(['success' => false, 'error' => 'Administrator access is required.']);
+if (empty($_SESSION['user_id'])) {
+    http_response_code(401);
+    echo json_encode(['success' => false, 'error' => 'Sign in to manage users.']);
     exit;
 }
 
@@ -52,7 +52,6 @@ switch ($method) {
             $stmt = $pdo->query(
                 "SELECT id, full_name, email_address, gender, phone, date_of_birth
                  FROM Users
-                 WHERE role = 'patient'
                  ORDER BY id DESC"
             );
             $users = $stmt->fetchAll();
@@ -102,8 +101,8 @@ switch ($method) {
 
         try {
             $stmt = $pdo->prepare(
-                "INSERT INTO Users (full_name, email_address, gender, phone, hash_password, date_of_birth, role)
-                 VALUES (:full_name, :email_address, :gender, :phone, :hash_password, :date_of_birth, 'patient')"
+                "INSERT INTO Users (full_name, email_address, gender, phone, hash_password, date_of_birth)
+                 VALUES (:full_name, :email_address, :gender, :phone, :hash_password, :date_of_birth)"
             );
             $stmt->execute([
                 ':full_name' => $fullName,
@@ -176,12 +175,12 @@ switch ($method) {
                 $sql .= ", hash_password = :hash_password";
                 $params[':hash_password'] = password_hash($password, PASSWORD_DEFAULT);
             }
-            $sql .= " WHERE id = :id AND role = 'patient'";
+            $sql .= " WHERE id = :id";
 
             $stmt = $pdo->prepare($sql);
             $stmt->execute($params);
             if ($stmt->rowCount() === 0) {
-                $exists = $pdo->prepare("SELECT id FROM Users WHERE id = :id AND role = 'patient'");
+                $exists = $pdo->prepare("SELECT id FROM Users WHERE id = :id");
                 $exists->execute([':id' => $id]);
                 if (!$exists->fetch()) {
                     http_response_code(404);
@@ -204,7 +203,7 @@ switch ($method) {
         }
 
         try {
-            $stmt = $pdo->prepare("DELETE FROM Users WHERE id = :id AND role = 'patient'");
+            $stmt = $pdo->prepare("DELETE FROM Users WHERE id = :id");
             $stmt->execute([':id' => $id]);
             if ($stmt->rowCount() === 0) {
                 http_response_code(404);

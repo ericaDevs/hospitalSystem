@@ -38,8 +38,8 @@
 
     try {
         $save_data = $pdo->prepare(
-            "INSERT INTO Users (full_name, email_address, gender, phone, hash_password, date_of_birth, role)
-            VALUES (:full_name, :email_address, :gender, :phone, :hash_password, :date_of_birth, 'patient')"
+            "INSERT INTO Users (full_name, email_address, gender, phone, hash_password, date_of_birth)
+            VALUES (:full_name, :email_address, :gender, :phone, :hash_password, :date_of_birth)"
         );
 
         $save_data->execute([
