@@ -107,7 +107,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const rowClass = 'even:bg-ice-blue/40 hover:bg-ice-blue transition-colors duration-state-change';
             const cellClass = 'px-4 py-3.5 font-body text-body-md text-on-surface-variant';
-            const actionClass = 'px-4 py-3.5 text-right text-on-surface-variant';
 
             patientBody.replaceChildren();
             if (data.latest_patients.length) {
@@ -122,8 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         createTextCell(patient.full_name, 'px-4 py-3.5 font-body text-body-md text-deep-navy font-medium'),
                         createTextCell(patient.department, cellClass),
                         createTextCell(patient.assigned_doctor, cellClass),
-                        createStatusCell(statusLabel),
-                        createTextCell('-', actionClass)
+                        createStatusCell(statusLabel)
                     );
                     patientBody.append(row);
                 });
@@ -141,8 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         createTextCell(appointment.patient_name, 'px-4 py-3.5 font-body text-body-md text-deep-navy font-medium'),
                         createTextCell(appointment.services, cellClass),
                         createTextCell(appointment.appointment_date, cellClass),
-                        createTextCell(appointment.appointment_time, cellClass),
-                        createTextCell('-', actionClass)
+                        createTextCell(appointment.appointment_time, cellClass)
                     );
                     appointmentBody.append(row);
                 });
