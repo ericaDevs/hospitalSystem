@@ -19,12 +19,18 @@ switch ($method) {
             $outpatient = 0;
             $emergency = 0;
 
-            foreach ($patients as $row) {
+            foreach ($patients as &$row) {
                 $status = strtolower(trim($row['patient_status'] ?? ''));
+                if ($status === 'impatient') {
+                    $row['patient_status'] = 'inpatient';
+                    $status = 'inpatient';
+                }
+
                 if ($status === 'inpatient') $inpatient++;
                 elseif ($status === 'outpatient') $outpatient++;
                 elseif ($status === 'emergency') $emergency++;
             }
+            unset($row);
 
             echo json_encode([
                 'success' => true,

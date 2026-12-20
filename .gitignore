@@ -2,4 +2,7 @@
 .env.*
 !.env.example
 /config/.env
-/database
+/database/*
+!/database/hospital.sql
+!/database/migrations/
+!/database/migrations/**

@@ -20,6 +20,8 @@ KwaVonza is a hospital management system with public pages, an admin overview, P
 
 Public pages and account screens are separate from the admin overview. Database connection values can be supplied through `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` environment variables.
 
+For an existing database, run `database/migrations/20261220_fix_patient_status_enum.sql` once to correct the patient status enum and convert legacy `impatient` records to `inpatient`.
+
 ## Dashboard features
 
 - Summary cards for patients, appointments, services, and pending requests.

@@ -39,5 +39,5 @@ CREATE TABLE Patients (
     full_name VARCHAR(150) NOT NULL,
     department ENUM("General consultation", "Cardiology", "Pediatrics", "Orthopedics", "Diagonistic & Lab" ) DEFAULT "General consultation",
     assigned_doctor VARCHAR(120) NOT NULL,
-    patient_status ENUM("impatient", "outpatient", "emergency")
+    patient_status ENUM("inpatient", "outpatient", "emergency")
 );
