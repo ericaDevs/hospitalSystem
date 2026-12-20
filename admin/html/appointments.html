@@ -345,36 +345,62 @@
                 });
             });
 
+            
             // HANDLE FORM SUBMISSION
+            const API_URL = '/D120_1685_2024/admin/php/appointment.php';
+            const tableBody = document.getElementById('appointments-table-body');
             const form = document.getElementById('admin-appointment-form');
-            const confirmBox = document.getElementById('appointment-confirmation');
-            if (form && confirmBox) {
+            const modal = document.getElementById('appointment-modal');
+
+            // 1. Load appointments + metric cards on page load
+            async function loadAppointments() {
+                const res = await fetch(API_URL);
+                const data = await res.json();
+                if (!data.success) return;
+
+                document.getElementById('stat-total-appointments').textContent = data.metrics.total;
+                document.getElementById('stat-today-appointments').textContent = data.metrics.today;
+                document.getElementById('stat-pending-appointments').textContent = data.metrics.upcoming;
+
+                tableBody.innerHTML = data.appointments.map((row) => `
+                    <tr class="hover:bg-ice-blue/60">
+                        <td class="py-3.5 px-4 font-label text-deep-navy">${row.patient_name}</td>
+                        <td class="py-3.5 px-4 text-on-surface-variant">${row.phone}<br><span class="text-body-sm">${row.email_address}</span></td>
+                        <td class="py-3.5 px-4">${row.services}</td>
+                        <td class="py-3.5 px-4">${row.appointment_date} <span class="text-body-sm text-on-surface-variant">${row.appointment_time}</span></td>
+                        <td class="py-3.5 px-4 text-on-surface-variant">${row.notes || '—'}</td>
+                        <td class="py-3.5 px-4 text-right">
+                            <button type="button" onclick="deleteAppointment(${row.id})" class="text-accent-red font-label text-label-sm">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            // 2. Delete appointment
+            window.deleteAppointment = async (id) => {
+                if (!confirm('Delete this appointment?')) return;
+                const res = await fetch(`${API_URL}?id=${id}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (data.success) loadAppointments();
+            };
+
+            // 3. Handle form submission (without confirmBox)
+            if (form) {
                 form.addEventListener('submit', async (e) => {
                     e.preventDefault();
-                    const formData = new FormData(form);
-
-                    try {
-                        const response = await fetch('/D120_1685_2024/admin/php/appointment.php', {
-                            method: 'POST',
-                            body: formData,
-                        });
-
-                        const result = await response.json();
-                        if (result.success) {
-                            confirmBox.removeAttribute('hidden');
-                            confirmBox.classList.remove('hidden');
-                            form.reset();
-                        } else {
-                            alert(result.error || "Could not save the appointment!");
-                        }
-                    }
-
-                    catch (error) {
-                        console.error('Appointment request failed:', error);
-                        alert("Network error, please try again!")
+                    const res = await fetch(API_URL, { method: 'POST', body: new FormData(form) });
+                    const data = await res.json();
+                    if (data.success) {
+                        modal?.setAttribute('hidden', '');
+                        form.reset();
+                        loadAppointments();
+                    } else {
+                        alert(data.error || 'Could not save appointment.');
                     }
                 });
             }
+
+            loadAppointments();
         });
     </script>
 </body>
