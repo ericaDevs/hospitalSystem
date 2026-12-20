@@ -277,7 +277,7 @@
                         <tbody id="appointments-table-body" class="divide-y divide-outline font-body text-body-md">
                             <tr>
                                 <td colspan="6" class="py-8 px-4 text-center text-on-surface-variant">
-                                    Connect PHP endpoint to load appointments from the database.
+                                    No appointments.
                                 </td>
                             </tr>
                         </tbody>
@@ -344,6 +344,37 @@
                     window.location.href = '/D120_1685_2024/login';
                 });
             });
+
+            // HANDLE FORM SUBMISSION
+            const form = document.getElementById('admin-appointment-form');
+            const confirmBox = document.getElementById('appointment-confirmation');
+            if (form && confirmBox) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const formData = new FormData(form);
+
+                    try {
+                        const response = await fetch('/D120_1685_2024/admin/php/appointment.php', {
+                            method: 'POST',
+                            body: formData,
+                        });
+
+                        const result = await response.json();
+                        if (result.success) {
+                            confirmBox.removeAttribute('hidden');
+                            confirmBox.classList.remove('hidden');
+                            form.reset();
+                        } else {
+                            alert(result.error || "Could not save the appointment!");
+                        }
+                    }
+
+                    catch (error) {
+                        console.error('Appointment request failed:', error);
+                        alert("Network error, please try again!")
+                    }
+                });
+            }
         });
     </script>
 </body>
