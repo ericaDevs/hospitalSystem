@@ -352,6 +352,9 @@
             const tableBody = document.getElementById('patients-table-body');
             const form = document.getElementById('admin-patient-form');
             const modal = document.getElementById('patient-modal');
+            const modalTitle = modal?.querySelector('h3');
+            let allPatients = [];
+            let editingId = null;
 
             // 1. Load patients + metric cards on page load
             async function loadPatients() {
@@ -359,9 +362,10 @@
                 const data = await res.json();
                 if (!data.success) return;
 
-                document.getElementById('stat-inpatients').textContent = data.metrics.inpatient;
-                document.getElementById('stat-outpatients').textContent = data.metrics.outpatient;
-                document.getElementById('stat-emergency').textContent = data.metrics.emergency;
+                allPatients = data.patients || [];
+                document.getElementById('stat-inpatients').textContent = data.metrics.inpatient ?? 0;
+                document.getElementById('stat-outpatients').textContent = data.metrics.outpatient ?? 0;
+                document.getElementById('stat-emergency').textContent = data.metrics.emergency ?? 0;
 
                 if (!data.patients.length) {
                     tableBody.innerHTML = `
@@ -373,7 +377,7 @@
                     return;
                 }
 
-                tableBody.innerHTML = data.patients.map((row) => `
+                tableBody.innerHTML = allPatients.map((row) => `
                     <tr class="hover:bg-ice-blue/60">
                         <td class="py-3.5 px-4 font-label text-deep-navy">${row.id}</td>
                         <td class="py-3.5 px-4 font-label text-deep-navy">${row.full_name}</td>
@@ -381,13 +385,39 @@
                         <td class="py-3.5 px-4 text-on-surface-variant">${row.assigned_doctor}</td>
                         <td class="py-3.5 px-4 capitalize">${row.patient_status}</td>
                         <td class="py-3.5 px-4 text-right">
+                            <button type="button" onclick="editPatient('${row.id}')" class="text-accent-red font-label text-label-sm"><a href='edit-patient.php?id=${row.id}'> <i data-lucide="pen" class="w-5 h-5" aria-hidden="true"></i> </a></button>
+                            <button type="button" onclick="editPatient('${row.id}')" class="text-royal-blue font-label text-label-sm mr-3">Edit</button>
                             <button type="button" onclick="deletePatient('${row.id}')" class="text-accent-red font-label text-label-sm">Delete</button>
                         </td>
                     </tr>
                 `).join('');
             }
 
-            // 2. Delete Patient
+            // 2. Edit Patient
+            window.editPatient = (id) => {
+                const row = allPatients.find((p) => p.id === id);
+                if (!row || !form || !modal) return;
+                editingId = id;
+                if (modalTitle) modalTitle.textContent = 'Edit Patient Record';
+                form.id.value = row.id;
+                form.id.readOnly = true;
+                form.full_name.value = row.full_name;
+                form.department.value = row.department;
+                form.assigned_doctor.value = row.assigned_doctor;
+                form.patient_status.value = row.patient_status;
+                modal.removeAttribute('hidden');
+            };
+
+            document.querySelector('[onclick*="patient-modal"]')?.addEventListener('click', () => {
+                editingId = null;
+                if (modalTitle) modalTitle.textContent = 'Add Patient Record';
+                if (form) {
+                    form.reset();
+                    form.id.readOnly = false;
+                }
+            });
+
+            // 3. Delete Patient
             window.deletePatient = async (id) => {
                 if (!confirm('Delete this patient?')) return;
                 const res = await fetch(`${API_URL}?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
@@ -399,11 +429,28 @@
             if (form) {
                 form.addEventListener('submit', async (e) => {
                     e.preventDefault();
-                    const res = await fetch(API_URL, { method: 'POST', body: new FormData(form) });
+                    let res;
+                    if (editingId) {
+                        res = await fetch(API_URL, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                id: editingId,
+                                full_name: form.full_name.value,
+                                department: form.department.value,
+                                assigned_doctor: form.assigned_doctor.value,
+                                patient_status: form.patient_status.value,
+                            }),
+                        });
+                    } else {
+                        res = await fetch(API_URL, { method: 'POST', body: new FormData(form) });
+                    }
                     const data = await res.json();
                     if (data.success) {
                         modal?.setAttribute('hidden', '');
                         form.reset();
+                        form.id.readOnly = false;
+                        editingId = null;
                         loadPatients();
                     } else {
                         alert(data.error || 'Could not save patient.');

@@ -20,9 +20,10 @@ switch ($method) {
             $emergency = 0;
 
             foreach ($patients as $row) {
-                if ($row['patient_status'] === 'inpatient') $inpatient++;
-                elseif ($row['patient_status'] === 'outpatient') $outpatient++;
-                elseif ($row['patient_status'] === 'emergency') $emergency++;
+                $status = strtolower(trim($row['patient_status'] ?? ''));
+                if ($status === 'inpatient') $inpatient++;
+                elseif ($status === 'outpatient') $outpatient++;
+                elseif ($status === 'emergency') $emergency++;
             }
 
             echo json_encode([
