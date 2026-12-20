@@ -22,6 +22,12 @@
         exit;
     }	
 
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'error' => 'Enter a valid email address.']);
+        exit;
+    }
+
     if ($password !== $confirmPassword) {
         http_response_code(400);
         echo json_encode(['success' => false, 'error' => 'Password do not match.']);
@@ -32,8 +38,8 @@
 
     try {
         $save_data = $pdo->prepare(
-            "INSERT INTO Users (full_name, email_address, gender, phone, hash_password, date_of_birth)
-            VALUES (:full_name, :email_address, :gender, :phone, :hash_password, :date_of_birth)"
+            "INSERT INTO Users (full_name, email_address, gender, phone, hash_password, date_of_birth, role)
+            VALUES (:full_name, :email_address, :gender, :phone, :hash_password, :date_of_birth, 'patient')"
         );
 
         $save_data->execute([
@@ -50,8 +56,10 @@
     } 
     
     catch (PDOException $e) {
-        http_response_code(400);
-        echo json_encode(['success' => false, 'error' => 'Could not create your account. Please try again later.']);
+        http_response_code($e->getCode() === '23000' ? 409 : 500);
+        echo json_encode(['success' => false, 'error' => $e->getCode() === '23000'
+            ? 'An account with that email address already exists.'
+            : 'Could not create your account. Please try again later.']);
     }
 
 ?>

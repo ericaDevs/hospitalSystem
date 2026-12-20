@@ -22,6 +22,14 @@ Public pages and account screens are separate from the admin overview. Database 
 
 For an existing database, run `database/migrations/20261220_fix_patient_status_enum.sql` once to correct the patient status enum and convert legacy `impatient` records to `inpatient`.
 
+For user management, run `database/migrations/20261220_add_user_management.sql` once on an existing database. Promote the account that should manage users with:
+
+```sql
+UPDATE Users SET role = 'admin' WHERE email_address = 'admin@example.com';
+```
+
+Only accounts with the `admin` role can access the admin Users API; public registration creates patient accounts.
+
 ## Dashboard features
 
 - Summary cards for patients, appointments, services, and pending requests.
@@ -32,7 +40,7 @@ For an existing database, run `database/migrations/20261220_fix_patient_status_e
 
 ## Current implementation status
 
-The admin overview is a browser-side demonstration; its displayed changes do not persist. The API endpoints use PHP and MySQL for public account and appointment operations.
+The admin overview is a browser-side demonstration; its displayed changes do not persist. The admin Users module and public account and appointment endpoints use PHP and MySQL.
 
 ## Running the frontend
 

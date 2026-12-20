@@ -4,12 +4,13 @@ USE kwavonza_cottage_hospital;
 CREATE TABLE Users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(120) NOT NULL,
-    user_name VARCHAR(150) NOT NULL,
+    user_name VARCHAR(150) NULL,
     email_address VARCHAR(150) NOT NULL UNIQUE,
-    gender VARCHAR(8) NOT NULL,
-    phone VARCHAR(10) NOT NULL,
+    gender VARCHAR(32) NOT NULL,
+    phone VARCHAR(32) NOT NULL,
     hash_password VARCHAR(255) NOT NULL,
-    date_of_birth DATE NOT NULL
+    date_of_birth DATE NOT NULL,
+    role ENUM('patient', 'admin') NOT NULL DEFAULT 'patient'
 );
 
 
