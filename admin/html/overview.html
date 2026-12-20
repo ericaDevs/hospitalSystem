@@ -239,21 +239,21 @@
                             <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
                         </div>
                     </div>
-                    <p id="kpi-patients" class="font-headline text-headline-lg text-deep-navy tabular-nums">1,284</p>
-                    <span class="font-body text-body-sm text-royal-blue">+42 registered this week</span>
+                    <p id="kpi-patients" class="font-headline text-headline-lg text-deep-navy tabular-nums">Loading...</p>
+                    <span class="font-body text-body-sm text-royal-blue">Patients on record</span>
                 </article>
 
                 <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
                     class="bg-surface border-l-4 border-royal-blue rounded-card p-5 shadow-sm flex flex-col justify-between gap-3">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="font-label text-label-md text-on-surface-variant">Scheduled Appointments</span>
+                        <span class="font-label text-label-md text-on-surface-variant">Total Appointments</span>
                         <div
                             class="w-9 h-9 rounded-control bg-ice-blue flex items-center justify-center text-royal-blue">
                             <i data-lucide="calendar" class="w-5 h-5" aria-hidden="true"></i>
                         </div>
                     </div>
-                    <p id="kpi-appointments" class="font-headline text-headline-lg text-deep-navy tabular-nums">164</p>
-                    <span class="font-body text-body-sm text-royal-blue">38 scheduled for today</span>
+                    <p id="kpi-appointments" class="font-headline text-headline-lg text-deep-navy tabular-nums">Loading...</p>
+                    <span id="kpi-today-appointments" class="font-body text-body-sm text-royal-blue">Loading today's appointments...</span>
                 </article>
 
                 <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
@@ -265,7 +265,7 @@
                             <i data-lucide="circle-question-mark" class="w-5 h-5" aria-hidden="true"></i>
                         </div>
                     </div>
-                    <p class="font-headline text-headline-lg text-deep-navy tabular-nums">12</p>
+                    <p id="kpi-contacts" class="font-headline text-headline-lg text-deep-navy tabular-nums">Loading...</p>
                     <span class="font-body text-body-sm text-royal-blue">Total inquiries received</span>
                 </article>
             </section>
@@ -281,6 +281,8 @@
                             Records</button>
                         <button id="tab-appointments" type="button" onclick="switchTab(&#39;appointments&#39;)"
                             class="px-4 py-2 rounded-control font-label text-label-md bg-ice-blue text-deep-navy hover:bg-primary-container transition-colors duration-state-change">Appointments</button>
+                        <button id="tab-inquiries" type="button" onclick="switchTab(&#39;inquiries&#39;)"
+                            class="px-4 py-2 rounded-control font-label text-label-md bg-ice-blue text-deep-navy hover:bg-primary-container transition-colors duration-state-change">Inquiries</button>
                     </div>
 
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -318,60 +320,8 @@
                             </tr>
                         </thead>
                         <tbody id="patients-tbody" class="divide-y divide-outline">
-                            <tr class="even:bg-ice-blue/40 hover:bg-ice-blue transition-colors duration-state-change">
-                                <td class="px-4 py-3.5 font-body text-body-md text-deep-navy tabular-nums">KV-2041</td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-deep-navy font-medium">Grace Mutua
-                                </td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Cardiology</td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Dr. Amina Wanjiku
-                                </td>
-                                <td class="px-4 py-3.5"><span
-                                        class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-deep-navy font-label text-label-sm">Active</span>
-                                </td>
-                                <td class="px-4 py-3.5 text-right">
-                                    <button type="button" onclick="requestDelete(this)"
-                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control border border-deep-navy text-deep-navy hover:bg-deep-navy hover:text-on-primary font-label text-label-sm transition-colors duration-state-change">
-                                        <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
-                                        <span>Delete</span>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr class="even:bg-ice-blue/40 hover:bg-ice-blue transition-colors duration-state-change">
-                                <td class="px-4 py-3.5 font-body text-body-md text-deep-navy tabular-nums">KV-2042</td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-deep-navy font-medium">Samuel Njoroge
-                                </td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Orthopedics</td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Dr. Peter Ochieng
-                                </td>
-                                <td class="px-4 py-3.5"><span
-                                        class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-ice-blue border border-outline-strong text-deep-navy font-label text-label-sm">Inpatient</span>
-                                </td>
-                                <td class="px-4 py-3.5 text-right">
-                                    <button type="button" onclick="requestDelete(this)"
-                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control border border-deep-navy text-deep-navy hover:bg-deep-navy hover:text-on-primary font-label text-label-sm transition-colors duration-state-change">
-                                        <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
-                                        <span>Delete</span>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr class="even:bg-ice-blue/40 hover:bg-ice-blue transition-colors duration-state-change">
-                                <td class="px-4 py-3.5 font-body text-body-md text-deep-navy tabular-nums">KV-2043</td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-deep-navy font-medium">Beatrice Kamau
-                                </td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Diagnostics &amp;
-                                    Lab</td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Dr. Faith Mwende
-                                </td>
-                                <td class="px-4 py-3.5"><span
-                                        class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-deep-navy font-label text-label-sm">Active</span>
-                                </td>
-                                <td class="px-4 py-3.5 text-right">
-                                    <button type="button" onclick="requestDelete(this)"
-                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control border border-deep-navy text-deep-navy hover:bg-deep-navy hover:text-on-primary font-label text-label-sm transition-colors duration-state-change">
-                                        <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
-                                        <span>Delete</span>
-                                    </button>
-                                </td>
+                            <tr>
+                                <td colspan="6" class="py-8 px-4 text-center text-on-surface-variant">Loading patients...</td>
                             </tr>
                         </tbody>
                     </table>
@@ -386,47 +336,32 @@
                                 <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-navy">Patient</th>
                                 <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-navy">Service</th>
                                 <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-navy">Date</th>
-                                <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-navy">Status</th>
+                                <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-navy">Time</th>
                                 <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-navy text-right">
                                     Action</th>
                             </tr>
                         </thead>
                         <tbody id="appointments-tbody" class="divide-y divide-outline">
-                            <tr class="even:bg-ice-blue/40 hover:bg-ice-blue transition-colors duration-state-change">
-                                <td class="px-4 py-3.5 font-body text-body-md text-deep-navy tabular-nums">APT-881</td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-deep-navy font-medium">Grace Mutua
-                                </td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Cardiology</td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant tabular-nums">
-                                    2026-12-18</td>
-                                <td class="px-4 py-3.5"><span
-                                        class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-deep-navy font-label text-label-sm">Scheduled</span>
-                                </td>
-                                <td class="px-4 py-3.5 text-right">
-                                    <button type="button" onclick="requestDelete(this)"
-                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control border border-deep-navy text-deep-navy hover:bg-deep-navy hover:text-on-primary font-label text-label-sm transition-colors duration-state-change">
-                                        <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
-                                        <span>Delete</span>
-                                    </button>
-                                </td>
+                            <tr>
+                                <td colspan="6" class="py-8 px-4 text-center text-on-surface-variant">Loading appointments...</td>
                             </tr>
-                            <tr class="even:bg-ice-blue/40 hover:bg-ice-blue transition-colors duration-state-change">
-                                <td class="px-4 py-3.5 font-body text-body-md text-deep-navy tabular-nums">APT-882</td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-deep-navy font-medium">Samuel Njoroge
-                                </td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Orthopedics</td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant tabular-nums">
-                                    2026-12-19</td>
-                                <td class="px-4 py-3.5"><span
-                                        class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-ice-blue border border-outline-strong text-deep-navy font-label text-label-sm">Pending</span>
-                                </td>
-                                <td class="px-4 py-3.5 text-right">
-                                    <button type="button" onclick="requestDelete(this)"
-                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control border border-deep-navy text-deep-navy hover:bg-deep-navy hover:text-on-primary font-label text-label-sm transition-colors duration-state-change">
-                                        <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
-                                        <span>Delete</span>
-                                    </button>
-                                </td>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Inquiries Table -->
+                <div id="panel-inquiries" hidden class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-ice-blue border-b border-outline">
+                            <tr>
+                                <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-navy">Full Name</th>
+                                <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-navy">Email</th>
+                                <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-navy">Subject</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inquiries-tbody" class="divide-y divide-outline">
+                            <tr>
+                                <td colspan="3" class="py-8 px-4 text-center text-on-surface-variant">Loading inquiries...</td>
                             </tr>
                         </tbody>
                     </table>
