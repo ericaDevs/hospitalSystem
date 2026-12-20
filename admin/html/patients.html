@@ -275,7 +275,7 @@
                         <tbody id="patients-table-body" class="divide-y divide-outline font-body text-body-md">
                             <tr>
                                 <td colspan="6" class="py-8 px-4 text-center text-on-surface-variant">
-                                    Connect PHP endpoint to load patients from the database.
+                                    No patient is currently addmited.
                                 </td>
                             </tr>
                         </tbody>
@@ -344,6 +344,74 @@
                     window.location.href = '/D120_1685_2024/login';
                 });
             });
+
+
+
+             // HANDLE FORM SUBMISSION
+            const API_URL = '/D120_1685_2024/admin/php/patients.php';
+            const tableBody = document.getElementById('patients-table-body');
+            const form = document.getElementById('admin-patient-form');
+            const modal = document.getElementById('patient-modal');
+
+            // 1. Load patients + metric cards on page load
+            async function loadPatients() {
+                const res = await fetch(API_URL);
+                const data = await res.json();
+                if (!data.success) return;
+
+                document.getElementById('stat-inpatients').textContent = data.metrics.inpatient;
+                document.getElementById('stat-outpatients').textContent = data.metrics.outpatient;
+                document.getElementById('stat-emergency').textContent = data.metrics.emergency;
+
+                if (!data.patients.length) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="py-8 px-4 text-center text-on-surface-variant">
+                                No patient records found.
+                            </td>
+                        </tr>`;
+                    return;
+                }
+
+                tableBody.innerHTML = data.patients.map((row) => `
+                    <tr class="hover:bg-ice-blue/60">
+                        <td class="py-3.5 px-4 font-label text-deep-navy">${row.id}</td>
+                        <td class="py-3.5 px-4 font-label text-deep-navy">${row.full_name}</td>
+                        <td class="py-3.5 px-4 text-on-surface-variant">${row.department}</td>
+                        <td class="py-3.5 px-4 text-on-surface-variant">${row.assigned_doctor}</td>
+                        <td class="py-3.5 px-4 capitalize">${row.patient_status}</td>
+                        <td class="py-3.5 px-4 text-right">
+                            <button type="button" onclick="deletePatient('${row.id}')" class="text-accent-red font-label text-label-sm">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            // 2. Delete Patient
+            window.deletePatient = async (id) => {
+                if (!confirm('Delete this patient?')) return;
+                const res = await fetch(`${API_URL}?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (data.success) loadPatients();
+            };
+
+            // 3. Handle form submission (without confirmBox)
+            if (form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const res = await fetch(API_URL, { method: 'POST', body: new FormData(form) });
+                    const data = await res.json();
+                    if (data.success) {
+                        modal?.setAttribute('hidden', '');
+                        form.reset();
+                        loadPatients();
+                    } else {
+                        alert(data.error || 'Could not save patient.');
+                    }
+                });
+            }
+
+            loadPatients();
         });
     </script>
 </body>
