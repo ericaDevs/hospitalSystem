@@ -2,6 +2,23 @@
 document.addEventListener('DOMContentLoaded', () => {
     if (window.lucide) lucide.createIcons();
 
+    document.querySelectorAll('[data-password-toggle]').forEach((toggleButton) => {
+        const passwordInput = document.getElementById(toggleButton.dataset.passwordToggle);
+        const showIcon = toggleButton.querySelector('.password-show-icon');
+        const hideIcon = toggleButton.querySelector('.password-hide-icon');
+
+        if (!passwordInput || !showIcon || !hideIcon) return;
+
+        toggleButton.addEventListener('click', () => {
+            const showPassword = passwordInput.type === 'password';
+            passwordInput.type = showPassword ? 'text' : 'password';
+            toggleButton.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
+            toggleButton.setAttribute('aria-pressed', String(showPassword));
+            showIcon.classList.toggle('hidden', showPassword);
+            hideIcon.classList.toggle('hidden', !showPassword);
+        });
+    });
+
     // HANDLE FORM SUBMISSION
     const form = document.getElementById('register-form');
     if (form) {

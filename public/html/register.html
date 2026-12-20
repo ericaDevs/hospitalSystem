@@ -208,19 +208,33 @@
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <label class="flex flex-col gap-1.5">
-                            <span class="font-label text-label-md text-deep-navy"
-                                data-design-text-token="label-md">Password</span>
-                            <input type="password" name="password" required placeholder="Create password" autocomplete="new-password"
-                                class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
-                        </label>
+                        <div>
+                            <label for="register-password" class="font-label text-label-md text-deep-navy" data-design-text-token="label-md">Password</label>
+                            <div class="relative mt-1.5">
+                                <input id="register-password" type="password" name="password" required placeholder="Create password" autocomplete="new-password"
+                                    class="w-full rounded-control border border-outline-strong bg-surface px-3.5 pr-11 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
+                                <button type="button" data-password-toggle="register-password" aria-controls="register-password"
+                                    aria-label="Show password" aria-pressed="false"
+                                    class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-royal-blue p-1">
+                                    <i data-lucide="eye" class="password-show-icon w-4 h-4" aria-hidden="true"></i>
+                                    <i data-lucide="eye-off" class="password-hide-icon hidden w-4 h-4" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
 
-                        <label class="flex flex-col gap-1.5">
-                            <span class="font-label text-label-md text-deep-navy"
-                                data-design-text-token="label-md">Confirm Password</span>
-                            <input type="password" required name="confirm_password" placeholder="Repeat password" autocomplete="new-password"
-                                class="w-full rounded-control border border-outline-strong bg-surface px-3.5 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
-                        </label>
+                        <div>
+                            <label for="register-confirm-password" class="font-label text-label-md text-deep-navy" data-design-text-token="label-md">Confirm Password</label>
+                            <div class="relative mt-1.5">
+                                <input id="register-confirm-password" type="password" required name="confirm_password" placeholder="Repeat password" autocomplete="new-password"
+                                    class="w-full rounded-control border border-outline-strong bg-surface px-3.5 pr-11 py-2.5 font-body text-body-md text-deep-navy placeholder:text-on-surface-variant/60 focus:border-cerulean-blue focus:ring-2 focus:ring-sky-blue/40 focus:outline-none">
+                                <button type="button" data-password-toggle="register-confirm-password" aria-controls="register-confirm-password"
+                                    aria-label="Show password" aria-pressed="false"
+                                    class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-royal-blue p-1">
+                                    <i data-lucide="eye" class="password-show-icon w-4 h-4" aria-hidden="true"></i>
+                                    <i data-lucide="eye-off" class="password-hide-icon hidden w-4 h-4" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="pt-2">
