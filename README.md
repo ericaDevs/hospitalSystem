@@ -9,6 +9,7 @@ This is a hospital management system with public pages, an admin overview, PHP A
 ├── admin/
 │   ├── html/overview.html           # Admin overview
 │   └── scripts/dashboard.js         # Admin interactions
+|   |___php/                         # Admin endpoints
 ├── api/                             # PHP API endpoints
 ├── config/database.php              # Database connection
 ├── database/hospital.sql            # Database schema
