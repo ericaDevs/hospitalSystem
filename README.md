@@ -1,6 +1,6 @@
-# KwaVonza Hospital Management System
+# KwaVonza Cottage Hospital Limited Management System
 
-KwaVonza is a hospital management system with public pages, an admin overview, PHP API endpoints, and a MySQL database.
+This is a hospital management system with public pages, an admin overview, PHP API endpoints, and a MySQL database.
 
 ## Project structure
 
@@ -9,6 +9,7 @@ KwaVonza is a hospital management system with public pages, an admin overview, P
 ├── admin/
 │   ├── html/overview.html           # Admin overview
 │   └── scripts/dashboard.js         # Admin interactions
+|   |___php/                         # Admin endpoints
 ├── api/                             # PHP API endpoints
 ├── config/database.php              # Database connection
 ├── database/hospital.sql            # Database schema
@@ -28,7 +29,7 @@ For user management, run `database/migrations/20261220_add_user_management.sql` 
 
 For this educational assignment, anyone can register an account, and any registered account can sign in and access the dashboard and its modules. This intentionally allows the lecturer to create an account and review the database-backed dashboard; it is not a secure production-hospital access policy. The Users API requires a signed-in account, but there are no admin/patient roles or approval checks in this assignment version.
 
-In a real hospital deployment, patient registrations should remain pending until an administrator approves them, and only approved users should be able to sign in to the dashboard. Administrators should be able to add and manage other administrator accounts through the dashboard. That approval and administrator-management workflow is not implemented here.
+In a real hospital deployment, patient registrations should remain pending until an administrator approves them, and only approved users should be able to sign in to the dashboard, since the separate dashboard for patients will be implemented. Administrators should be able to add and manage other administrator accounts through the dashboard. That approval and administrator-management workflow is not implemented here.
 
 ## Dashboard features
 
